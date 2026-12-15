@@ -35,6 +35,10 @@
   .story .card .num { font-size:26px; font-weight:700; color:var(--accent); }
   .story .card.warn .num { color:var(--warn); }
   .note { background:#fff8ec; border:1px solid #f4dcb2; border-radius:10px; padding:14px 18px; }
+  h3 { font-size:17px; margin:28px 0 8px; }
+  .formula { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:0 0 14px; font:14px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x:auto; }
+  td.n, th.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .small { font-size:14px; color:var(--muted); }
   footer { margin-top:48px; color:var(--muted); font-size:13px; }
 </style>
 </head>
@@ -90,6 +94,67 @@
   <li><b>Verifier disagreement:</b> the second reading doesn't match the first.</li>
   <li><b>Expiry and certificates:</b> quote expiring soon, ISO certificate out of date.</li>
 </ul>
+
+<h2>How the numbers are calculated</h2>
+<p>All of this is plain code (<code>js/engine.js</code>). The AI only supplies what each vendor wrote: the price, its unit, its currency and the terms. From there every number below is computed the same way every time, and every step is shown when you click a cell in the comparison.</p>
+
+<h3>1. One yardstick: the landed price</h3>
+<p>Vendors quote in different units, currencies and tax bases, so no two raw prices can be compared. Each quote is converted to the <b>landed price</b>: rupees per RFx unit (per box, per roll or per kg, as the RFx asks), excluding GST, delivered to the Pune plant. The steps run in this order:</p>
+<table style="margin-bottom:14px">
+  <tr><th>Step</th><th>Rule</th></tr>
+  <tr><td>1. Start</td><td>The quoted price, or last year's PO price if the vendor wrote "same as last year" and was last year's supplier for that line</td></tr>
+  <tr><td>2. Currency</td><td>USD × 85.40 ₹/USD (rate of 1 Dec 2026)</td></tr>
+  <tr><td>3. Unit</td><td>Per 100 ÷ 100 · per 1,000 ÷ 1,000 · per pack ÷ pack size · per kg × the board weight in the RFx</td></tr>
+  <tr><td>4. GST</td><td>If the price includes GST, ÷ 1.18 to remove 18%</td></tr>
+  <tr><td>5. Freight</td><td>Included: nothing · a stated %: add it · "extra" with no rate: add 3%, last year's freight-to-value ratio</td></tr>
+  <tr><td>6. Discount</td><td>Only unconditional discounts are applied</td></tr>
+</table>
+<p>Worked examples from the demo data:</p>
+<table>
+  <tr><th>Cell</th><th>What the vendor wrote</th><th>Steps</th><th class="n">Landed</th></tr>
+  <tr><td>L03 · Vendor C</td><td>₹769 per 100 boxes, GST included, delivered</td><td>769 ÷ 100 = 7.69 → ÷ 1.18 = 6.52 → freight included</td><td class="n">₹6.52</td></tr>
+  <tr><td>L05 · Vendor E</td><td>₹38 per kg, freight extra</td><td>38 × 0.31 kg per box = 11.78 → + 3% freight estimate</td><td class="n">₹12.13</td></tr>
+  <tr><td>L26 · Vendor E</td><td>USD 0.70 per roll, freight extra</td><td>0.70 × 85.40 = 59.78 → + 3% freight estimate</td><td class="n">₹61.57</td></tr>
+  <tr><td>L21 · Vendor A</td><td>₹9,660 in the "per '000 pcs" column</td><td>9,660 ÷ 1,000 = 9.66 → freight included</td><td class="n">₹9.66</td></tr>
+</table>
+<p class="small">Vendor B's 2% discount is not applied: the footnote ties it to paying within 15 days, so it is a payment choice, not a lower price. An optional setting also adds the cost of paying early: price × (1 + 12% × days paid earlier than Net 45 ÷ 365). It is off by default.</p>
+<p>Line cost = landed price × RFx quantity. A vendor's total = the sum of its line costs over the lines it quoted.</p>
+
+<h3>2. When a number gets flagged</h3>
+<p>Each landed price is then tested. A failed test sends the cell to the review queue and, where possible, records an <b>alternative value</b>: what the price would be if the doubt turns out to be real.</p>
+<table>
+  <tr><th>Check</th><th>Rule</th><th>Alternative recorded</th></tr>
+  <tr><td>Decimal slip</td><td>Price (before freight) is under 0.5× or over 2× last year's price for that line</td><td>Price × 10 or ÷ 10</td></tr>
+  <tr><td>Outlier</td><td>Under 0.7× the median of the other vendors' landed prices (prices that are themselves decimal-slip suspects are left out of the median)</td><td>The peer median</td></tr>
+  <tr><td>Low confidence</td><td>The extractor's confidence is below 0.75</td><td>The other readings it considered</td></tr>
+  <tr><td>Freight estimate</td><td>3% was assumed because no rate was given</td><td>Freight at double the estimate (6%)</td></tr>
+  <tr><td>Unit / spec / verifier</td><td>Priced per pack, a substitute item, or the second reading disagrees</td><td>As the vendor's file allows</td></tr>
+  <tr><td>Sum check</td><td>Line prices × quantities differ from the vendor's own stated total by more than 0.5%</td><td>Vendor-level warning</td></tr>
+</table>
+<p>Example: L16, Vendor D's photo. D quoted ₹7.11 a box; last year's price was ₹66.74, so the ratio is 0.11×, a likely decimal slip. The other vendors' median is ₹68.21, so it is also 89% below its peers. The alternatives recorded are ₹73.23 (× 10, plus freight) and ₹68.21.</p>
+<p>Every cell ends in one state: <b>auto</b> (no doubts), <b>assumed</b> (an assumption was made, such as the freight estimate), <b>review</b> (a check failed), <b>confirmed</b> (the buyer settled it) or <b>no bid</b>.</p>
+
+<h3>3. Who is allowed to win</h3>
+<p>Each must-pass question in the questionnaire is answered yes, no or not answered. For the ISO question, the attached certificate's expiry date is compared with the evaluation date (15 Dec 2026). Any "no" or expired certificate fails the vendor; any missing answer leaves it incomplete. By default only vendors that pass can be awarded.</p>
+<p class="small">Result: A, B and D pass. C fails (ISO certificate expired 30 Jun 2026). E is incomplete (questionnaire not returned).</p>
+
+<h3>4. Picking the award</h3>
+<p><b>Split award (default):</b> each line goes to the eligible vendor with the lowest landed price.</p>
+<p><b>With a share cap</b> (for example, no vendor above 40% of spend): the cap is 40% of the uncapped total. Lines are handled in order of <b>regret</b>, meaning how much it would cost to move the line to its second-cheapest vendor: (2nd-best price − best price) × quantity, largest first. Each line goes to the cheapest vendor that still fits under the cap, so the lines that are expensive to move are placed first and the cap falls on lines that are cheap to move. If no vendor fits, the line goes to the cheapest one and a note says so.</p>
+<p><b>Single vendor:</b> the vendor that quoted the most lines wins, with the lowest total breaking ties.</p>
+<p><b>Last year's cost</b> for comparison: the same lines × last year's PO price × (1 + last year's freight %).</p>
+<table>
+  <tr><th>Scenario (qualified vendors only)</th><th class="n">Total</th><th>Split</th></tr>
+  <tr><td>Split, no cap</td><td class="n">₹3.75 Cr</td><td>B 66.9% · D 22.6% · A 10.5%</td></tr>
+  <tr><td>Split, 40% cap</td><td class="n">₹3.76 Cr</td><td>B 39.8% · D 37.9% · A 22.3%</td></tr>
+  <tr><td>Single vendor</td><td class="n">₹3.94 Cr</td><td>All to B</td></tr>
+  <tr><td>Last year, same lines</td><td class="n">₹3.92 Cr</td><td></td></tr>
+</table>
+<p class="small">The no-cap award relies on 8 lines whose price is still assumed or under review, and the answer says so.</p>
+
+<h3>5. How sure is the answer?</h3>
+<p>The sensitivity check takes every assumed or flagged price among the eligible vendors and, one at a time, swaps in each of its alternative values and re-runs the award. For each swap it records which lines change vendor and how much the total moves.</p>
+<p class="small">Result: 23 of the 30 lines keep the same vendor whatever the doubts turn out to be. The biggest risk is L16: if Vendor D's ₹7.11 is really ₹71.10, the line moves to Vendor B and the total rises by about ₹13.3 lakh, from ₹3.75 Cr to ₹3.88 Cr. The other doubts that change a vendor move the total by ₹0.1 to ₹0.3 lakh each.</p>
 
 <h2>Who does what</h2>
 <table>
