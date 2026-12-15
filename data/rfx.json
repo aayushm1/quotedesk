@@ -1,0 +1,322 @@
+{
+ "id": "RFX-2026-118",
+ "title": "Corrugated packaging — annual rate contract FY27",
+ "buyer": "Category Buyer, Packaging (Pune plant)",
+ "issued": "2026-11-30",
+ "due": "2026-12-09",
+ "evaluation_date": "2026-12-15",
+ "scope": "Annual rate contract for corrugated boxes, partitions, rolls, tapes and stretch film for the Pune plant, Apr 2027 – Mar 2028. Quantities are annual estimates; call-offs weekly.",
+ "terms": {
+  "currency": "INR",
+  "price_basis": "Per RFx unit of measure, ex-GST, delivered to Pune plant",
+  "payment": "Net 45 days from delivery, no advance",
+  "validity": "Prices firm for 90 days",
+  "gst_rate_pct": 18,
+  "delivery": "Weekly call-offs, max 10 working days lead time"
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "group": "3-ply box",
+   "description": "3-ply RSC box 200x150x100 mm",
+   "spec": "B-flute, 150 GSM kraft, BF 18",
+   "uom": "pc",
+   "weight_kg": 0.1,
+   "qty": 289000
+  },
+  {
+   "id": "L02",
+   "group": "3-ply box",
+   "description": "3-ply RSC box 250x200x150 mm",
+   "spec": "B-flute, 150 GSM kraft, BF 18",
+   "uom": "pc",
+   "weight_kg": 0.15,
+   "qty": 253000
+  },
+  {
+   "id": "L03",
+   "group": "3-ply box",
+   "description": "3-ply RSC box 300x200x150 mm",
+   "spec": "B-flute, 150 GSM kraft, BF 18",
+   "uom": "pc",
+   "weight_kg": 0.18,
+   "qty": 217000
+  },
+  {
+   "id": "L04",
+   "group": "3-ply box",
+   "description": "3-ply RSC box 350x250x200 mm",
+   "spec": "B-flute, 180 GSM kraft, BF 20",
+   "uom": "pc",
+   "weight_kg": 0.25,
+   "qty": 181000
+  },
+  {
+   "id": "L05",
+   "group": "3-ply box",
+   "description": "3-ply RSC box 400x300x200 mm",
+   "spec": "B-flute, 180 GSM kraft, BF 20",
+   "uom": "pc",
+   "weight_kg": 0.31,
+   "qty": 145000
+  },
+  {
+   "id": "L06",
+   "group": "3-ply box",
+   "description": "3-ply RSC box 450x300x250 mm",
+   "spec": "C-flute, 180 GSM kraft, BF 20",
+   "uom": "pc",
+   "weight_kg": 0.37,
+   "qty": 109000
+  },
+  {
+   "id": "L07",
+   "group": "3-ply box",
+   "description": "3-ply RSC box 500x350x250 mm",
+   "spec": "C-flute, 180 GSM kraft, BF 22",
+   "uom": "pc",
+   "weight_kg": 0.44,
+   "qty": 87000
+  },
+  {
+   "id": "L08",
+   "group": "3-ply die-cut",
+   "description": "3-ply die-cut mailer 300x220x80 mm",
+   "spec": "E-flute, white top liner",
+   "uom": "pc",
+   "weight_kg": 0.14,
+   "qty": 217000
+  },
+  {
+   "id": "L09",
+   "group": "3-ply die-cut",
+   "description": "3-ply die-cut mailer 350x250x100 mm",
+   "spec": "E-flute, white top liner",
+   "uom": "pc",
+   "weight_kg": 0.19,
+   "qty": 145000
+  },
+  {
+   "id": "L10",
+   "group": "3-ply die-cut",
+   "description": "3-ply die-cut tray 400x300x80 mm",
+   "spec": "B-flute, kraft",
+   "uom": "pc",
+   "weight_kg": 0.16,
+   "qty": 72000
+  },
+  {
+   "id": "L11",
+   "group": "5-ply box",
+   "description": "5-ply RSC box 400x300x300 mm",
+   "spec": "BC-flute, 180/150 GSM, BF 22",
+   "uom": "pc",
+   "weight_kg": 0.62,
+   "qty": 58000
+  },
+  {
+   "id": "L12",
+   "group": "5-ply box",
+   "description": "5-ply RSC box 450x350x300 mm",
+   "spec": "BC-flute, 180/150 GSM, BF 22",
+   "uom": "pc",
+   "weight_kg": 0.74,
+   "qty": 51000
+  },
+  {
+   "id": "L13",
+   "group": "5-ply box",
+   "description": "5-ply RSC box 500x400x350 mm",
+   "spec": "BC-flute, 200/150 GSM, BF 24",
+   "uom": "pc",
+   "weight_kg": 0.92,
+   "qty": 43000
+  },
+  {
+   "id": "L14",
+   "group": "5-ply box",
+   "description": "5-ply RSC box 600x400x400 mm",
+   "spec": "BC-flute, 200/150 GSM, BF 24",
+   "uom": "pc",
+   "weight_kg": 1.12,
+   "qty": 36000
+  },
+  {
+   "id": "L15",
+   "group": "5-ply box",
+   "description": "5-ply RSC box 600x500x400 mm",
+   "spec": "BC-flute, 200/180 GSM, BF 26",
+   "uom": "pc",
+   "weight_kg": 1.26,
+   "qty": 29000
+  },
+  {
+   "id": "L16",
+   "group": "5-ply box",
+   "description": "5-ply RSC box 700x500x500 mm",
+   "spec": "BC-flute, 230/180 GSM, BF 26",
+   "uom": "pc",
+   "weight_kg": 1.58,
+   "qty": 22000
+  },
+  {
+   "id": "L17",
+   "group": "5-ply box",
+   "description": "5-ply HSC box 600x400x300 mm",
+   "spec": "BC-flute, 200/150 GSM, BF 24",
+   "uom": "pc",
+   "weight_kg": 0.88,
+   "qty": 18000
+  },
+  {
+   "id": "L18",
+   "group": "5-ply printed",
+   "description": "5-ply export carton 500x400x400 mm, 2-colour print",
+   "spec": "BC-flute, 230 GSM, BF 26, flexo 2-col",
+   "uom": "pc",
+   "weight_kg": 1.02,
+   "qty": 29000
+  },
+  {
+   "id": "L19",
+   "group": "7-ply box",
+   "description": "7-ply heavy-duty box 800x600x600 mm",
+   "spec": "BCB-flute, BF 30, BCT 1200 kgf",
+   "uom": "pc",
+   "weight_kg": 3.1,
+   "qty": 6000
+  },
+  {
+   "id": "L20",
+   "group": "7-ply box",
+   "description": "7-ply heavy-duty box 1000x800x700 mm",
+   "spec": "BCB-flute, BF 30, BCT 1500 kgf",
+   "uom": "pc",
+   "weight_kg": 4.4,
+   "qty": 3500
+  },
+  {
+   "id": "L21",
+   "group": "Partitions & pads",
+   "description": "3-ply partition, 12-cell (for 400x300 box)",
+   "spec": "B-flute kraft",
+   "uom": "pc",
+   "weight_kg": null,
+   "qty": 43000
+  },
+  {
+   "id": "L22",
+   "group": "Partitions & pads",
+   "description": "3-ply partition, 24-cell (for 500x400 box)",
+   "spec": "B-flute kraft",
+   "uom": "pc",
+   "weight_kg": null,
+   "qty": 29000
+  },
+  {
+   "id": "L23",
+   "group": "Partitions & pads",
+   "description": "3-ply layer pad 1000x1200 mm",
+   "spec": "B-flute kraft",
+   "uom": "pc",
+   "weight_kg": null,
+   "qty": 36000
+  },
+  {
+   "id": "L24",
+   "group": "Rolls",
+   "description": "Single-face corrugated roll 1.0 m x 50 m",
+   "spec": "120 GSM",
+   "uom": "roll",
+   "weight_kg": null,
+   "qty": 2000
+  },
+  {
+   "id": "L25",
+   "group": "Rolls",
+   "description": "Single-face corrugated roll 1.2 m x 50 m",
+   "spec": "120 GSM",
+   "uom": "roll",
+   "weight_kg": null,
+   "qty": 1500
+  },
+  {
+   "id": "L26",
+   "group": "Tapes & film",
+   "description": "BOPP tape 48 mm x 65 m, clear",
+   "spec": "40 micron, acrylic adhesive",
+   "uom": "roll",
+   "weight_kg": null,
+   "qty": 29000
+  },
+  {
+   "id": "L27",
+   "group": "Tapes & film",
+   "description": "BOPP tape 72 mm x 65 m, brown",
+   "spec": "45 micron, acrylic adhesive",
+   "uom": "roll",
+   "weight_kg": null,
+   "qty": 14000
+  },
+  {
+   "id": "L28",
+   "group": "Printed cartons",
+   "description": "Printed mono carton 3-colour, 120x80x40 mm",
+   "spec": "300 GSM FBB, matt lamination",
+   "uom": "pc",
+   "weight_kg": null,
+   "qty": 145000
+  },
+  {
+   "id": "L29",
+   "group": "Accessories",
+   "description": "Edge protector L-angle 50x50x1000 mm",
+   "spec": "3 mm board",
+   "uom": "pc",
+   "weight_kg": null,
+   "qty": 58000
+  },
+  {
+   "id": "L30",
+   "group": "Tapes & film",
+   "description": "Stretch film 23 micron, 500 mm hand roll",
+   "spec": "LLDPE cast, imported",
+   "uom": "kg",
+   "weight_kg": null,
+   "qty": 8500
+  }
+ ],
+ "questionnaire": [
+  {
+   "id": "Q1",
+   "text": "Valid ISO 9001 certificate (attach a copy).",
+   "must_pass": true,
+   "evidence_required": "certificate"
+  },
+  {
+   "id": "Q2",
+   "text": "FSC-certified or ≥70% recycled-content paper.",
+   "must_pass": false
+  },
+  {
+   "id": "Q3",
+   "text": "Corrugation capacity of at least 400 tonnes/month.",
+   "must_pass": true
+  },
+  {
+   "id": "Q4",
+   "text": "Accept our standard payment terms: Net 45 days from delivery, no advance.",
+   "must_pass": true
+  },
+  {
+   "id": "Q5",
+   "text": "Lot-wise BCT / burst-strength test reports with every delivery.",
+   "must_pass": true
+  },
+  {
+   "id": "Q6",
+   "text": "Lead time of 10 working days or less from PO.",
+   "must_pass": false
+  }
+ ]
+}

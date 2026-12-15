@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuoteDesk — Solution document</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+ body{font-family:Inter,system-ui,sans-serif;color:#14181f;background:#f5f6f8;margin:0;line-height:1.6;font-size:15px}
+ header{background:#0f1720;color:#e2e8f0;padding:14px 28px;display:flex;gap:16px;align-items:center;position:sticky;top:0}
+ header a{color:#5eead4;text-decoration:none;font-size:14px} header b{color:#fff}
+ article{max-width:980px;margin:24px auto;background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:32px 44px}
+ h1{font-size:28px;margin-top:0} h2{font-size:20px;margin-top:34px;border-top:1px solid #eef0f3;padding-top:22px} h3{font-size:16px}
+ table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0} th,td{border:1px solid #e4e7ec;padding:6px 9px;text-align:left;vertical-align:top} th{background:#f8fafc}
+ code{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+ pre{background:#0f1720;color:#d1e7ff;padding:14px;border-radius:8px;overflow:auto;white-space:pre-wrap;font-size:12.5px;line-height:1.5}
+ pre code{background:none;color:inherit;padding:0}
+ a{color:#0f766e}
+ @media print{header{display:none}article{border:0;margin:0}}
+</style>
+</head>
+<body>
+<header><b>QuoteDesk</b><a href="index.html">← Open the prototype</a><a href="https://github.com/aayushm1/quotedesk">Source on GitHub</a><span style="flex:1"></span><a href="javascript:print()">Print / PDF</a></header>
+<article id="doc">Loading…</article>
+<script type="module">
+import * as P from './js/prompts.js';
+const md = await fetch('SOLUTION.md').then(r => r.text());
+const prompts = [
+  ['RFx co-pilot (system)', P.RFX_COPILOT_SYSTEM],
+  ['Extractor (system)', P.EXTRACT_SYSTEM],
+  ['Extractor (user message template, filled per vendor)', P.extractUserPrompt({ id: '{rfx.id}', title: '{rfx.title}', terms: { '…': '…' }, lines: [{ id: 'L01', description: '{description}', spec: '{spec}', uom: 'pc', weight_kg: 0.1, qty: 289000 }], questionnaire: [{ id: 'Q1', text: '{question}', must_pass: true }] }, { name: '{vendor.name}', city: '{vendor.city}' }, 'Files: {file names}.') + '\n\n[then one content block per file: xlsx dump, PDF, docx text, image, email text, each wrapped in <vendor_document>]'],
+  ['Verifier (system)', P.VERIFY_SYSTEM],
+  ['Clarification drafter (system)', P.CLARIFY_SYSTEM],
+  ['Analyst agent (system)', P.ANALYST_SYSTEM],
+  ['Award memo writer (system)', P.MEMO_SYSTEM],
+];
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+document.getElementById('doc').innerHTML = marked.parse(md) +
+  '<h2>Appendix: full prompt text</h2><p>Loaded live from <code>js/prompts.js</code>, the same module the app uses, so this text cannot drift from what runs.</p>' +
+  prompts.map(([t, p]) => `<h3>${t}</h3><pre><code>${esc(p)}</code></pre>`).join('');
+</script>
+</body>
+</html>

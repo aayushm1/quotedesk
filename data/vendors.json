@@ -1,0 +1,105 @@
+{
+ "vendors": [
+  {
+   "id": "A",
+   "name": "Shree Balaji Corrugators",
+   "city": "Chakan, Pune",
+   "contact": "sales@shreebalaji-corr.example",
+   "format": "xlsx",
+   "received": "2026-12-03",
+   "files": [
+    {
+     "name": "ShreeBalaji_Quotation_RFX-2026-118.xlsx",
+     "kind": "quote"
+    },
+    {
+     "name": "ShreeBalaji_ISO9001.pdf",
+     "kind": "certificate"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Packwell Industries Pvt Ltd",
+   "city": "Bhosari MIDC, Pune",
+   "contact": "quotes@packwell.example",
+   "format": "pdf",
+   "received": "2026-12-04",
+   "files": [
+    {
+     "name": "Packwell_Quote_PW-Q-4471.pdf",
+     "kind": "quote"
+    },
+    {
+     "name": "Packwell_ISO9001.pdf",
+     "kind": "certificate"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Ganesh Packaging Solutions",
+   "city": "Ranjangaon, Pune",
+   "contact": "ganeshpack@example.com",
+   "format": "docx",
+   "received": "2026-12-06",
+   "files": [
+    {
+     "name": "Ganesh_Packaging_Offer.docx",
+     "kind": "quote"
+    },
+    {
+     "name": "Ganesh_ISO9001.pdf",
+     "kind": "certificate"
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Om Sai Box Works",
+   "city": "Talegaon, Pune",
+   "contact": "omsaibox@example.com",
+   "format": "image",
+   "received": "2026-12-08",
+   "files": [
+    {
+     "name": "OmSai_email.txt",
+     "kind": "email"
+    },
+    {
+     "name": "OmSai_ratecard_photo.jpg",
+     "kind": "quote"
+    },
+    {
+     "name": "OmSai_ISO9001.pdf",
+     "kind": "certificate"
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Raj Corrugated Products",
+   "city": "Shirwal, Satara",
+   "contact": "raj.corrugated@example.com",
+   "format": "email",
+   "received": "2026-12-09",
+   "files": [
+    {
+     "name": "Raj_email_1.txt",
+     "kind": "email"
+    },
+    {
+     "name": "Raj_email_2_imported.txt",
+     "kind": "email"
+    }
+   ]
+  }
+ ],
+ "settings": {
+  "fx_usd_inr": 85.4,
+  "fx_date": "2026-12-01",
+  "default_freight_pct": 3.0,
+  "cost_of_capital_pct": 12.0,
+  "baseline_credit_days": 45
+ }
+}

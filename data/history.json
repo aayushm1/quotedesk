@@ -1,0 +1,244 @@
+{
+ "history": [
+  {
+   "line_id": "L01",
+   "supplier": "E",
+   "price": 3.84,
+   "uom": "pc",
+   "po_ref": "PO-2025-4001",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L02",
+   "supplier": "E",
+   "price": 5.76,
+   "uom": "pc",
+   "po_ref": "PO-2025-4002",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L03",
+   "supplier": "E",
+   "price": 6.91,
+   "uom": "pc",
+   "po_ref": "PO-2025-4003",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L04",
+   "supplier": "E",
+   "price": 9.6,
+   "uom": "pc",
+   "po_ref": "PO-2025-4004",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L05",
+   "supplier": "E",
+   "price": 11.9,
+   "uom": "pc",
+   "po_ref": "PO-2025-4005",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L06",
+   "supplier": "E",
+   "price": 14.21,
+   "uom": "pc",
+   "po_ref": "PO-2025-4006",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L07",
+   "supplier": "E",
+   "price": 16.9,
+   "uom": "pc",
+   "po_ref": "PO-2025-4007",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L08",
+   "supplier": "E",
+   "price": 6.18,
+   "uom": "pc",
+   "po_ref": "PO-2025-4008",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L09",
+   "supplier": "E",
+   "price": 8.39,
+   "uom": "pc",
+   "po_ref": "PO-2025-4009",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L10",
+   "supplier": "E",
+   "price": 7.07,
+   "uom": "pc",
+   "po_ref": "PO-2025-4010",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L11",
+   "supplier": "E",
+   "price": 26.19,
+   "uom": "pc",
+   "po_ref": "PO-2025-4011",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L12",
+   "supplier": "E",
+   "price": 31.26,
+   "uom": "pc",
+   "po_ref": "PO-2025-4012",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L13",
+   "supplier": "E",
+   "price": 38.86,
+   "uom": "pc",
+   "po_ref": "PO-2025-4013",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L14",
+   "supplier": "E",
+   "price": 47.31,
+   "uom": "pc",
+   "po_ref": "PO-2025-4014",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L15",
+   "supplier": "E",
+   "price": 53.22,
+   "uom": "pc",
+   "po_ref": "PO-2025-4015",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L16",
+   "supplier": "E",
+   "price": 66.74,
+   "uom": "pc",
+   "po_ref": "PO-2025-4016",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L17",
+   "supplier": "E",
+   "price": 37.17,
+   "uom": "pc",
+   "po_ref": "PO-2025-4017",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L18",
+   "supplier": "E",
+   "price": 48.96,
+   "uom": "pc",
+   "po_ref": "PO-2025-4018",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L19",
+   "supplier": "E",
+   "price": 142.85,
+   "uom": "pc",
+   "po_ref": "PO-2025-4019",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L20",
+   "supplier": "E",
+   "price": 202.75,
+   "uom": "pc",
+   "po_ref": "PO-2025-4020",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L21",
+   "supplier": "E",
+   "price": 8.64,
+   "uom": "pc",
+   "po_ref": "PO-2025-4021",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L22",
+   "supplier": "E",
+   "price": 14.4,
+   "uom": "pc",
+   "po_ref": "PO-2025-4022",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L23",
+   "supplier": "E",
+   "price": 26.88,
+   "uom": "pc",
+   "po_ref": "PO-2025-4023",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L24",
+   "supplier": "E",
+   "price": 1104.0,
+   "uom": "roll",
+   "po_ref": "PO-2025-4024",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L25",
+   "supplier": "E",
+   "price": 1324.8,
+   "uom": "roll",
+   "po_ref": "PO-2025-4025",
+   "freight_pct": 3.0
+  },
+  {
+   "line_id": "L26",
+   "supplier": "D",
+   "price": 59.52,
+   "uom": "roll",
+   "po_ref": "PO-2025-4026",
+   "freight_pct": 0.0
+  },
+  {
+   "line_id": "L27",
+   "supplier": "D",
+   "price": 88.32,
+   "uom": "roll",
+   "po_ref": "PO-2025-4027",
+   "freight_pct": 0.0
+  },
+  {
+   "line_id": "L28",
+   "supplier": "A",
+   "price": 4.03,
+   "uom": "pc",
+   "po_ref": "PO-2025-4028",
+   "freight_pct": 0.0
+  },
+  {
+   "line_id": "L29",
+   "supplier": "A",
+   "price": 10.56,
+   "uom": "pc",
+   "po_ref": "PO-2025-4029",
+   "freight_pct": 0.0
+  },
+  {
+   "line_id": "L30",
+   "supplier": "B",
+   "price": 158.4,
+   "uom": "kg",
+   "po_ref": "PO-2025-4030",
+   "freight_pct": 0.0
+  }
+ ]
+}

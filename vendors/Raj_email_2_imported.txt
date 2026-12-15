@@ -1,0 +1,12 @@
+From: Rajesh Shinde <raj.corrugated@example.com>
+To: buyer.packaging@buyer.example
+Date: Wed, 9 Dec 2026 11:31 +0530
+Subject: Re: RFX-2026-118 - imported items
+
+Sir, for imported items (CIF Nhava Sheva, we will deliver to Pune):
+BOPP 48mm x 65m clear  USD 0.70 per roll
+BOPP 72mm x 65m brown  USD 1.04 per roll
+Stretch film 23 mic    USD 1.87 per kg
+Payment as usual.
+
+Rajesh

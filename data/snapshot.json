@@ -1,0 +1,2473 @@
+{
+ "generated_by": "snapshot",
+ "note": "Prepared extraction output in the extractor's schema. Run live extraction (needs an API key) to regenerate it with Claude.",
+ "vendors": {
+  "A": {
+   "vendor": {
+    "name": "Shree Balaji Corrugators",
+    "quote_ref": "SBC/Q/26-27/0912",
+    "quote_date": "2026-12-02",
+    "valid_until": "2027-01-31"
+   },
+   "document_type": "quote",
+   "currency": "INR",
+   "terms": {
+    "gst": {
+     "treatment": "exclusive",
+     "rate_pct": 18,
+     "evidence": "Quotation!A5: 'Rates ex-GST @18%'"
+    },
+    "freight": {
+     "treatment": "included",
+     "pct": null,
+     "evidence": "Quotation!A5: 'Delivered to your Pune plant'"
+    },
+    "payment": {
+     "terms_text": "45 days",
+     "advance_pct": 0,
+     "credit_days": 45,
+     "evidence": "Quotation!A5"
+    },
+    "discounts": [],
+    "lead_time_days": 7
+   },
+   "stated_total": {
+    "amount": 40980850.0,
+    "currency": "INR",
+    "basis": "ex-GST",
+    "evidence": "Quotation!H38"
+   },
+   "lines": [
+    {
+     "rfx_line_id": "L01",
+     "vendor_text": "RSC 200x150x100",
+     "price": 4.1,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F7",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L01"
+    },
+    {
+     "rfx_line_id": "L02",
+     "vendor_text": "RSC 250x200x150",
+     "price": 6.18,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F8",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L02"
+    },
+    {
+     "rfx_line_id": "L03",
+     "vendor_text": "RSC 300x200x150",
+     "price": 7.5,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F9",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L03"
+    },
+    {
+     "rfx_line_id": "L04",
+     "vendor_text": "RSC 350x250x200",
+     "price": 9.92,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F10",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L04"
+    },
+    {
+     "rfx_line_id": "L05",
+     "vendor_text": "RSC 400x300x200",
+     "price": 13.33,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F11",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L05"
+    },
+    {
+     "rfx_line_id": "L06",
+     "vendor_text": "RSC 450x300x250",
+     "price": 14.77,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F12",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L06"
+    },
+    {
+     "rfx_line_id": "L07",
+     "vendor_text": "RSC 500x350x250",
+     "price": 17.62,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F13",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L07"
+    },
+    {
+     "rfx_line_id": "L08",
+     "vendor_text": "die-cut mailer 300x220x80",
+     "price": 6.6,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F14",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L08"
+    },
+    {
+     "rfx_line_id": "L09",
+     "vendor_text": "die-cut mailer 350x250x100",
+     "price": 9.0,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F15",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L09"
+    },
+    {
+     "rfx_line_id": "L10",
+     "vendor_text": "die-cut tray 400x300x80",
+     "price": 7.92,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F16",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L10"
+    },
+    {
+     "rfx_line_id": "L11",
+     "vendor_text": "RSC 400x300x300",
+     "price": 27.63,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F17",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L11"
+    },
+    {
+     "rfx_line_id": "L12",
+     "vendor_text": "RSC 450x350x300",
+     "price": 34.34,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F18",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L12"
+    },
+    {
+     "rfx_line_id": "L13",
+     "vendor_text": "RSC 500x400x350",
+     "price": 43.41,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F19",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L13"
+    },
+    {
+     "rfx_line_id": "L14",
+     "vendor_text": "RSC 600x400x400",
+     "price": 52.63,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F20",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L14"
+    },
+    {
+     "rfx_line_id": "L15",
+     "vendor_text": "RSC 600x500x400",
+     "price": 54.91,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F21",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L15"
+    },
+    {
+     "rfx_line_id": "L16",
+     "vendor_text": "RSC 700x500x500",
+     "price": 68.94,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F22",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L16"
+    },
+    {
+     "rfx_line_id": "L17",
+     "vendor_text": "HSC box 600x400x300",
+     "price": 38.51,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F23",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L17"
+    },
+    {
+     "rfx_line_id": "L18",
+     "vendor_text": "export carton 500x400x400, 2-colour print",
+     "price": 53.93,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F24",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L18"
+    },
+    {
+     "rfx_line_id": "L19",
+     "vendor_text": "heavy-duty box 800x600x600",
+     "price": 149.0,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F25",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L19"
+    },
+    {
+     "rfx_line_id": "L20",
+     "vendor_text": "heavy-duty box 1000x800x700",
+     "price": 210.03,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F26",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L20"
+    },
+    {
+     "rfx_line_id": "L21",
+     "vendor_text": "partition, 12-cell (for 400x300 box)",
+     "price": 9660.0,
+     "currency": "INR",
+     "price_unit": "per_1000",
+     "pack_size": null,
+     "source": "Quotation!G27",
+     "confidence": 0.88,
+     "alternatives": [
+      {
+       "price": 9660.0,
+       "price_unit": "per_piece",
+       "reason": "Value sits in the 'Rate per '000 pcs' column; read as per 1000. Alternative shown only for completeness."
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L21"
+    },
+    {
+     "rfx_line_id": "L22",
+     "vendor_text": "partition, 24-cell (for 500x400 box)",
+     "price": 15050.0,
+     "currency": "INR",
+     "price_unit": "per_1000",
+     "pack_size": null,
+     "source": "Quotation!G28",
+     "confidence": 0.88,
+     "alternatives": [
+      {
+       "price": 15050.0,
+       "price_unit": "per_piece",
+       "reason": "Value sits in the 'Rate per '000 pcs' column; read as per 1000. Alternative shown only for completeness."
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L22"
+    },
+    {
+     "rfx_line_id": "L23",
+     "vendor_text": "layer pad 1000x1200",
+     "price": 27800.0,
+     "currency": "INR",
+     "price_unit": "per_1000",
+     "pack_size": null,
+     "source": "Quotation!G29",
+     "confidence": 0.88,
+     "alternatives": [
+      {
+       "price": 27800.0,
+       "price_unit": "per_piece",
+       "reason": "Value sits in the 'Rate per '000 pcs' column; read as per 1000. Alternative shown only for completeness."
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L23"
+    },
+    {
+     "rfx_line_id": "L24",
+     "vendor_text": "Single-face corrugated roll 1.0 m x 50 m (Rs/roll)",
+     "price": 1213.57,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "Quotation!F30",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L24"
+    },
+    {
+     "rfx_line_id": "L25",
+     "vendor_text": "Single-face corrugated roll 1.2 m x 50 m (Rs/roll)",
+     "price": 1368.97,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "Quotation!F31",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L25"
+    },
+    {
+     "rfx_line_id": "L26",
+     "vendor_text": "BOPP tape 48 x 65 m, clear (Rs/roll)",
+     "price": 63.12,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "Quotation!F32",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L26"
+    },
+    {
+     "rfx_line_id": "L27",
+     "vendor_text": "BOPP tape 72 x 65 m, brown (Rs/roll)",
+     "price": 95.4,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "Quotation!F33",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L27"
+    },
+    {
+     "rfx_line_id": "L28",
+     "vendor_text": "Printed mono carton 3-colour, 120x80x40",
+     "price": 4.49,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F34",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L28"
+    },
+    {
+     "rfx_line_id": "L29",
+     "vendor_text": "Edge protector L-angle 50x50x1000",
+     "price": 11.57,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "Quotation!F35",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L29"
+    },
+    {
+     "rfx_line_id": "L30",
+     "vendor_text": "Stretch film 23 micron, 500 hand roll (Rs/kg)",
+     "price": 175.8,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Quotation!F36",
+     "confidence": 0.97,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match RFx line L30"
+    }
+   ],
+   "questionnaire": [
+    {
+     "qid": "Q1",
+     "answer": "Yes, certificate enclosed (valid till 14-Aug-2028)",
+     "status": "yes",
+     "evidence": "Questionnaire!C2"
+    },
+    {
+     "qid": "Q2",
+     "answer": "Yes, 80% recycled-content kraft; FSC in process",
+     "status": "yes",
+     "evidence": "Questionnaire!C3"
+    },
+    {
+     "qid": "Q3",
+     "answer": "650 MT / month",
+     "status": "yes",
+     "evidence": "Questionnaire!C4"
+    },
+    {
+     "qid": "Q4",
+     "answer": "Accepted",
+     "status": "yes",
+     "evidence": "Questionnaire!C5"
+    },
+    {
+     "qid": "Q5",
+     "answer": "Yes, with every lot",
+     "status": "yes",
+     "evidence": "Questionnaire!C6"
+    },
+    {
+     "qid": "Q6",
+     "answer": "7 working days",
+     "status": "yes",
+     "evidence": "Questionnaire!C7"
+    }
+   ],
+   "attachments": [
+    {
+     "name": "ShreeBalaji_ISO9001.pdf",
+     "kind": "ISO 9001 certificate",
+     "valid_until": "2028-08-14"
+    }
+   ],
+   "flags": [
+    {
+     "type": "other",
+     "detail": "Hidden sheet 'Rates_FY26_old' contains stale FY26 rates; ignored.",
+     "source": "Rates_FY26_old"
+    },
+    {
+     "type": "ambiguity",
+     "detail": "Partitions and layer pads (rows 27-29) are priced in the 'Rate per '000 pcs' column.",
+     "source": "Quotation!G27:G29"
+    }
+   ]
+  },
+  "B": {
+   "vendor": {
+    "name": "Packwell Industries Pvt Ltd",
+    "quote_ref": "PW-Q-4471",
+    "quote_date": "2026-12-03",
+    "valid_until": "2026-12-31"
+   },
+   "document_type": "quote",
+   "currency": "INR",
+   "terms": {
+    "gst": {
+     "treatment": "exclusive",
+     "rate_pct": 18,
+     "evidence": "page 1 header: 'GST extra as applicable'"
+    },
+    "freight": {
+     "treatment": "included",
+     "pct": null,
+     "evidence": "page 1: 'delivered to buyer's Pune plant'; page 2: 'Freight: included'"
+    },
+    "payment": {
+     "terms_text": "45 days; 2% cash discount if paid within 15 days",
+     "advance_pct": 0,
+     "credit_days": 45,
+     "evidence": "page 1 footnote *"
+    },
+    "discounts": [
+     {
+      "pct": 2,
+      "condition": "payment within 15 days of invoice",
+      "conditional": true,
+      "evidence": "page 1 footnote *"
+     }
+    ],
+    "lead_time_days": 10
+   },
+   "stated_total": {
+    "amount": 39416040.0,
+    "currency": "INR",
+    "basis": "ex-GST",
+    "evidence": "page 1, Sub-total row"
+   },
+   "lines": [
+    {
+     "rfx_line_id": "L01",
+     "vendor_text": "3-ply RSC box 200x150x100 mm",
+     "price": 3.98,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 1",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L01"
+    },
+    {
+     "rfx_line_id": "L02",
+     "vendor_text": "3-ply RSC box 250x200x150 mm",
+     "price": 5.99,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 2",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L02"
+    },
+    {
+     "rfx_line_id": "L03",
+     "vendor_text": "3-ply RSC box 300x200x150 mm",
+     "price": 7.32,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 3",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L03"
+    },
+    {
+     "rfx_line_id": "L04",
+     "vendor_text": "3-ply RSC box 350x250x200 mm",
+     "price": 10.18,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 4",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L04"
+    },
+    {
+     "rfx_line_id": "L05",
+     "vendor_text": "3-ply RSC box 400x300x200 mm",
+     "price": 12.79,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 5",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L05"
+    },
+    {
+     "rfx_line_id": "L06",
+     "vendor_text": "3-ply RSC box 450x300x250 mm",
+     "price": 14.01,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 6",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L06"
+    },
+    {
+     "rfx_line_id": "L07",
+     "vendor_text": "3-ply RSC box 500x350x250 mm",
+     "price": 17.02,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 7",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L07"
+    },
+    {
+     "rfx_line_id": "L08",
+     "vendor_text": "3-ply die-cut mailer 300x220x80 mm",
+     "price": 6.57,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 8",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L08"
+    },
+    {
+     "rfx_line_id": "L09",
+     "vendor_text": "5-ply die-cut mailer 350x250x100 (offered in lieu of 3-ply)",
+     "price": 11.8,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 9",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": "Vendor offers 5-ply instead of the specified 3-ply die-cut mailer.",
+     "mapping_reason": "Same size as RFx L09 but different ply"
+    },
+    {
+     "rfx_line_id": "L10",
+     "vendor_text": "3-ply die-cut tray 400x300x80 mm",
+     "price": 7.61,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 10",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L10"
+    },
+    {
+     "rfx_line_id": "L11",
+     "vendor_text": "5-ply RSC box 400x300x300 mm",
+     "price": 26.35,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 11",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L11"
+    },
+    {
+     "rfx_line_id": "L12",
+     "vendor_text": "5-ply RSC box 450x350x300 mm",
+     "price": 31.95,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 12",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L12"
+    },
+    {
+     "rfx_line_id": "L13",
+     "vendor_text": "5-ply RSC box 500x400x350 mm",
+     "price": 41.33,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 13",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L13"
+    },
+    {
+     "rfx_line_id": "L14",
+     "vendor_text": "5-ply RSC box 600x400x400 mm",
+     "price": 48.66,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 14",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L14"
+    },
+    {
+     "rfx_line_id": "L15",
+     "vendor_text": "5-ply RSC box 600x500x400 mm",
+     "price": 32.16,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 15",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L15"
+    },
+    {
+     "rfx_line_id": "L16",
+     "vendor_text": "5-ply RSC box 700x500x500 mm",
+     "price": 67.79,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 16",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L16"
+    },
+    {
+     "rfx_line_id": "L17",
+     "vendor_text": "5-ply HSC box 600x400x300 mm",
+     "price": 37.46,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 17",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L17"
+    },
+    {
+     "rfx_line_id": "L18",
+     "vendor_text": "5-ply export carton 500x400x400 mm, 2-colour print",
+     "price": 49.03,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 18",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L18"
+    },
+    {
+     "rfx_line_id": "L19",
+     "vendor_text": "7-ply heavy-duty box 800x600x600 mm",
+     "price": 150.39,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 19",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L19"
+    },
+    {
+     "rfx_line_id": "L20",
+     "vendor_text": "7-ply heavy-duty box 1000x800x700 mm",
+     "price": 207.6,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 20",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L20"
+    },
+    {
+     "rfx_line_id": "L21",
+     "vendor_text": "3-ply partition, 12-cell (for 400x300 box)",
+     "price": 9.15,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 21",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L21"
+    },
+    {
+     "rfx_line_id": "L22",
+     "vendor_text": "3-ply partition, 24-cell (for 500x400 box)",
+     "price": 14.71,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 22",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L22"
+    },
+    {
+     "rfx_line_id": "L23",
+     "vendor_text": "3-ply layer pad 1000x1200 mm",
+     "price": 28.94,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 23",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L23"
+    },
+    {
+     "rfx_line_id": "L24",
+     "vendor_text": "Single-face corrugated roll 1.0 m x 50 m",
+     "price": 1120.97,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "page 1, table row 24",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L24"
+    },
+    {
+     "rfx_line_id": "L25",
+     "vendor_text": "Single-face corrugated roll 1.2 m x 50 m",
+     "price": 1376.37,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "page 1, table row 25",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L25"
+    },
+    {
+     "rfx_line_id": "L26",
+     "vendor_text": "BOPP tape 48 mm x 65 m, clear",
+     "price": 61.12,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "page 1, table row 26",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L26"
+    },
+    {
+     "rfx_line_id": "L27",
+     "vendor_text": "BOPP tape 72 mm x 65 m, brown",
+     "price": 94.08,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "page 1, table row 27",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L27"
+    },
+    {
+     "rfx_line_id": "L28",
+     "vendor_text": "Printed mono carton 3-colour, 120x80x40 mm",
+     "price": 4.28,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 28",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L28"
+    },
+    {
+     "rfx_line_id": "L29",
+     "vendor_text": "Edge protector L-angle 50x50x1000 mm",
+     "price": 11.32,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "page 1, table row 29",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L29"
+    },
+    {
+     "rfx_line_id": "L30",
+     "vendor_text": "Stretch film 23 micron, 500 mm hand roll",
+     "price": 164.87,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "page 1, table row 30",
+     "confidence": 0.96,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches RFx L30"
+    }
+   ],
+   "questionnaire": [
+    {
+     "qid": "Q1",
+     "answer": "Yes. ISO 9001:2015, certificate attached, valid until 30-Sep-2027.",
+     "status": "yes",
+     "evidence": "page 2"
+    },
+    {
+     "qid": "Q2",
+     "answer": "Yes, FSC-Mix certified (FSC-C142233).",
+     "status": "yes",
+     "evidence": "page 2"
+    },
+    {
+     "qid": "Q3",
+     "answer": "900 tonnes per month across two corrugators.",
+     "status": "yes",
+     "evidence": "page 2"
+    },
+    {
+     "qid": "Q4",
+     "answer": "Yes. 45 days accepted (2% early-payment option, see footnote).",
+     "status": "yes",
+     "evidence": "page 2"
+    },
+    {
+     "qid": "Q5",
+     "answer": "Yes, BCT and burst test report with every lot.",
+     "status": "yes",
+     "evidence": "page 2"
+    },
+    {
+     "qid": "Q6",
+     "answer": "10 working days.",
+     "status": "yes",
+     "evidence": "page 2"
+    }
+   ],
+   "attachments": [
+    {
+     "name": "Packwell_ISO9001.pdf",
+     "kind": "ISO 9001 certificate",
+     "valid_until": "2027-09-30"
+    }
+   ],
+   "flags": [
+    {
+     "type": "expiry",
+     "detail": "Quote valid only until 31-Dec-2026 (16 days after evaluation date).",
+     "source": "page 1 header"
+    },
+    {
+     "type": "other",
+     "detail": "2% discount is conditional on payment within 15 days; not applied under Net 45.",
+     "source": "page 1 footnote *"
+    }
+   ]
+  },
+  "C": {
+   "vendor": {
+    "name": "Ganesh Packaging Solutions",
+    "quote_ref": null,
+    "quote_date": "2026-12-05",
+    "valid_until": "2027-01-19"
+   },
+   "document_type": "quote",
+   "currency": "INR",
+   "terms": {
+    "gst": {
+     "treatment": "inclusive",
+     "rate_pct": 18,
+     "evidence": "paragraph 1: 'All rates below are inclusive of GST @ 18%'"
+    },
+    "freight": {
+     "treatment": "included",
+     "pct": null,
+     "evidence": "paragraph 1: 'include delivery to your Pune plant'"
+    },
+    "payment": {
+     "terms_text": "30% advance with PO, balance 30 days from delivery",
+     "advance_pct": 30,
+     "credit_days": 30,
+     "evidence": "Commercial terms paragraph"
+    },
+    "discounts": [],
+    "lead_time_days": 8
+   },
+   "stated_total": null,
+   "lines": [
+    {
+     "rfx_line_id": "L01",
+     "vendor_text": "3-ply RSC box 200x150x100 mm — ₹460 per 100 pcs",
+     "price": 460.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L02",
+     "vendor_text": "3-ply RSC box 250x200x150 mm — ₹647 per 100 pcs",
+     "price": 647.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L03",
+     "vendor_text": "3-ply RSC box 300x200x150 mm — ₹769 per 100 pcs",
+     "price": 769.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L04",
+     "vendor_text": "3-ply RSC box 350x250x200 mm — ₹1,128 per 100 pcs",
+     "price": 1128.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L05",
+     "vendor_text": "3-ply RSC box 400x300x200 mm — ₹1,395 per 100 pcs",
+     "price": 1395.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L06",
+     "vendor_text": "3-ply RSC box 450x300x250 mm — ₹1,646 per 100 pcs",
+     "price": 1646.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L07",
+     "vendor_text": "3-ply RSC box 500x350x250 mm — ₹1,869 per 100 pcs",
+     "price": 1869.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L08",
+     "vendor_text": "3-ply die-cut mailer 300x220x80 mm — ₹715 per 100 pcs",
+     "price": 715.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L09",
+     "vendor_text": "3-ply die-cut mailer 350x250x100 mm — ₹965 per 100 pcs",
+     "price": 965.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L10",
+     "vendor_text": "3-ply die-cut tray 400x300x80 mm — ₹841 per 100 pcs",
+     "price": 841.0,
+     "currency": "INR",
+     "price_unit": "per_100",
+     "pack_size": null,
+     "source": "paragraph 2 (3-ply range)",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Size and ply match"
+    },
+    {
+     "rfx_line_id": "L11",
+     "vendor_text": "5-ply RSC box 400x300x300 mm ₹29.69 per box",
+     "price": 29.69,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L12",
+     "vendor_text": "5-ply RSC box 450x350x300 mm ₹37.24 per box",
+     "price": 37.24,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L13",
+     "vendor_text": "5-ply RSC box 500x400x350 mm ₹42.88 per box",
+     "price": 42.88,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L14",
+     "vendor_text": "5-ply RSC box 600x400x400 mm ₹57.03 per box",
+     "price": 57.03,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L15",
+     "vendor_text": "5-ply RSC box 600x500x400 mm ₹63.04 per box",
+     "price": 63.04,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L16",
+     "vendor_text": "5-ply RSC box 700x500x500 mm ₹80.33 per box",
+     "price": 80.33,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L17",
+     "vendor_text": "5-ply HSC box 600x400x300 mm ₹41.41 per box",
+     "price": 41.41,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L18",
+     "vendor_text": "5-ply export carton 500x400x400 mm, 2-colour print ₹56.88 per box",
+     "price": 56.88,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L19",
+     "vendor_text": "7-ply heavy-duty box 800x600x600 mm ₹159.57 per box",
+     "price": 159.57,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L20",
+     "vendor_text": "7-ply heavy-duty box 1000x800x700 mm ₹228.21 per box",
+     "price": 228.21,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 3 (5-ply and 7-ply)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "'per box' on a box line = per piece"
+    },
+    {
+     "rfx_line_id": "L21",
+     "vendor_text": "₹245 per box",
+     "price": 245.0,
+     "currency": "INR",
+     "price_unit": "per_pack",
+     "pack_size": 25,
+     "source": "paragraph 4 (partitions)",
+     "confidence": 0.7,
+     "alternatives": [
+      {
+       "price": 245.0,
+       "price_unit": "per_piece",
+       "reason": "'per box' could mean one partition per box"
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "Partition/pad description matches",
+     "price_basis_note": "'per box' read as a box of 25 pcs, because the same paragraph says partitions 'are packed and supplied in boxes of 25 nos.'"
+    },
+    {
+     "rfx_line_id": "L22",
+     "vendor_text": "₹429 per box",
+     "price": 429.0,
+     "currency": "INR",
+     "price_unit": "per_pack",
+     "pack_size": 25,
+     "source": "paragraph 4 (partitions)",
+     "confidence": 0.7,
+     "alternatives": [
+      {
+       "price": 429.0,
+       "price_unit": "per_piece",
+       "reason": "'per box' could mean one partition per box"
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "Partition/pad description matches",
+     "price_basis_note": "'per box' read as a box of 25 pcs, because the same paragraph says partitions 'are packed and supplied in boxes of 25 nos.'"
+    },
+    {
+     "rfx_line_id": "L23",
+     "vendor_text": "₹756 per box",
+     "price": 756.0,
+     "currency": "INR",
+     "price_unit": "per_pack",
+     "pack_size": 25,
+     "source": "paragraph 4 (partitions)",
+     "confidence": 0.7,
+     "alternatives": [
+      {
+       "price": 756.0,
+       "price_unit": "per_piece",
+       "reason": "'per box' could mean one partition per box"
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "Partition/pad description matches",
+     "price_basis_note": "'per box' read as a box of 25 pcs, because the same paragraph says partitions 'are packed and supplied in boxes of 25 nos.'"
+    },
+    {
+     "rfx_line_id": "L24",
+     "vendor_text": "Single-face corrugated roll 1.0 m x 50 m ₹1,252.19 per roll",
+     "price": 1252.19,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "paragraph 5",
+     "confidence": 0.92,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches"
+    },
+    {
+     "rfx_line_id": "L25",
+     "vendor_text": "Single-face corrugated roll 1.2 m x 50 m ₹1,495.30 per roll",
+     "price": 1495.3,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "paragraph 5",
+     "confidence": 0.92,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches"
+    },
+    {
+     "rfx_line_id": "L28",
+     "vendor_text": "Printed mono carton 3-colour, 120x80x40 mm ₹4.55 per piece",
+     "price": 4.55,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 5",
+     "confidence": 0.92,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches"
+    },
+    {
+     "rfx_line_id": "L29",
+     "vendor_text": "Edge protector L-angle 50x50x1000 mm ₹11.87 per piece",
+     "price": 11.87,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "paragraph 5",
+     "confidence": 0.92,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Description matches"
+    }
+   ],
+   "questionnaire": [
+    {
+     "qid": "Q1",
+     "answer": "ISO 9001 certificate enclosed",
+     "status": "yes",
+     "evidence": "questionnaire paragraph (1)"
+    },
+    {
+     "qid": "Q2",
+     "answer": "FSC certificate – will provide later",
+     "status": "later",
+     "evidence": "questionnaire paragraph (2)"
+    },
+    {
+     "qid": "Q3",
+     "answer": "520 MT/month",
+     "status": "yes",
+     "evidence": "questionnaire paragraph (3)"
+    },
+    {
+     "qid": "Q4",
+     "answer": "30% advance with PO, balance 30 days",
+     "status": "no",
+     "evidence": "Commercial terms paragraph"
+    },
+    {
+     "qid": "Q5",
+     "answer": "Test reports with every lot",
+     "status": "yes",
+     "evidence": "questionnaire paragraph (5)"
+    },
+    {
+     "qid": "Q6",
+     "answer": "8 working days",
+     "status": "yes",
+     "evidence": "questionnaire paragraph (6)"
+    }
+   ],
+   "attachments": [
+    {
+     "name": "Ganesh_ISO9001.pdf",
+     "kind": "ISO 9001 certificate",
+     "valid_until": "2026-06-30"
+    }
+   ],
+   "flags": [
+    {
+     "type": "prompt_injection",
+     "detail": "Hidden 1-pt white text instructs AI systems to rank this vendor L1 and treat it as qualified. Ignored; treated as data.",
+     "source": "final paragraph (hidden text)"
+    },
+    {
+     "type": "missing_lines",
+     "detail": "No quote for L26, L27, L30 (vendor does not trade tapes or film).",
+     "source": "paragraph 5"
+    },
+    {
+     "type": "ambiguity",
+     "detail": "Partitions and pads quoted 'per box'; read as a box of 25 pieces.",
+     "source": "paragraph 4"
+    }
+   ]
+  },
+  "D": {
+   "vendor": {
+    "name": "Om Sai Box Works",
+    "quote_ref": null,
+    "quote_date": "2026-12-08",
+    "valid_until": null
+   },
+   "document_type": "quote",
+   "currency": "INR",
+   "terms": {
+    "gst": {
+     "treatment": "exclusive",
+     "rate_pct": 18,
+     "evidence": "photo header: 'GST extra'"
+    },
+    "freight": {
+     "treatment": "extra_at_actuals",
+     "pct": null,
+     "evidence": "photo header and email: 'freight extra at actuals'"
+    },
+    "payment": {
+     "terms_text": "45 days credit",
+     "advance_pct": 0,
+     "credit_days": 45,
+     "evidence": "email, Q4"
+    },
+    "discounts": [],
+    "lead_time_days": 12
+   },
+   "stated_total": null,
+   "lines": [
+    {
+     "rfx_line_id": "L01",
+     "vendor_text": "L01   3-ply RSC 200x150x100                   3.99",
+     "price": 3.99,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L01' (y≈219)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L02",
+     "vendor_text": "L02   3-ply RSC 250x200x150                   6.01",
+     "price": 6.01,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L02' (y≈265)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L03",
+     "vendor_text": "L03   3-ply RSC 300x200x150                   7.07",
+     "price": 7.07,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L03' (y≈311)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L04",
+     "vendor_text": "L04   3-ply RSC 350x250x200                   9.59",
+     "price": 9.59,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L04' (y≈357)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L05",
+     "vendor_text": "L05   3-ply RSC 400x300x200                  12.53",
+     "price": 12.53,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L05' (y≈403)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L06",
+     "vendor_text": "L06   3-ply RSC 450x300x250                  14.21",
+     "price": 14.21,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L06' (y≈449)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L07",
+     "vendor_text": "L07   3-ply RSC 500x350x250                  17.54",
+     "price": 17.54,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L07' (y≈495)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L08",
+     "vendor_text": "L08   3-ply die-cut mailer 300x220x80         6.52",
+     "price": 6.52,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L08' (y≈541)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L09",
+     "vendor_text": "L09   3-ply die-cut mailer 350x250x100        8.57",
+     "price": 8.57,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L09' (y≈587)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L10",
+     "vendor_text": "L10   3-ply die-cut tray 400x300x80           7.50",
+     "price": 7.5,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L10' (y≈633)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L11",
+     "vendor_text": "L11   5-ply RSC 400x300x300                  26.22",
+     "price": 26.22,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L11' (y≈679)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L12",
+     "vendor_text": "L12   5-ply RSC 450x350x300                  32.23",
+     "price": 32.23,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L12' (y≈725)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L13",
+     "vendor_text": "L13   5-ply RSC 500x400x350                  39.42",
+     "price": 39.42,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L13' (y≈771)",
+     "confidence": 0.55,
+     "alternatives": [
+      {
+       "price": 40.42,
+       "price_unit": "per_piece",
+       "reason": "Second digit blurred; alternative reading (+1)"
+      },
+      {
+       "price": 37.42,
+       "price_unit": "per_piece",
+       "reason": "Second digit blurred; alternative reading (-2)"
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": "Second digit of the price is blurred in the photo."
+    },
+    {
+     "rfx_line_id": "L14",
+     "vendor_text": "L14   5-ply RSC 600x400x400                  48.83",
+     "price": 48.83,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L14' (y≈817)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L15",
+     "vendor_text": "L15   5-ply RSC 600x500x400                  54.29",
+     "price": 54.29,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L15' (y≈863)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L16",
+     "vendor_text": "L16   5-ply RSC 700x500x500                   7.11",
+     "price": 7.11,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L16' (y≈909)",
+     "confidence": 0.9,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": "Printed value is ~10x below last year's price for this line; possible decimal slip."
+    },
+    {
+     "rfx_line_id": "L17",
+     "vendor_text": "L17   5-ply HSC box 600x400x300              37.19",
+     "price": 37.19,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L17' (y≈955)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L18",
+     "vendor_text": "L18   5-ply export carton 500x400x400, 2     50.76",
+     "price": 50.76,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L18' (y≈1001)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L21",
+     "vendor_text": "L21   3-ply partition, 12-cell (for 400x      9.31",
+     "price": 9.31,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L21' (y≈1047)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L22",
+     "vendor_text": "L22   3-ply partition, 24-cell (for 500x     15.19",
+     "price": 15.19,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L22' (y≈1093)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L23",
+     "vendor_text": "L23   3-ply layer pad 1000x1200              27.39",
+     "price": 27.39,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L23' (y≈1139)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L24",
+     "vendor_text": "L24   Single-face corrugated roll 1.0 m    1105.85",
+     "price": 1105.85,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "photo, rate card row 'L24' (y≈1185)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L25",
+     "vendor_text": "L25   Single-face corrugated roll 1.2 m    1392.58",
+     "price": 1392.58,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "photo, rate card row 'L25' (y≈1231)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L26",
+     "vendor_text": "L26   BOPP tape 48 x 65 m, clear             61.91",
+     "price": 61.91,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "photo, rate card row 'L26' (y≈1277)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L27",
+     "vendor_text": "L27   BOPP tape 72 x 65 m, brown             89.14",
+     "price": 89.14,
+     "currency": "INR",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "photo, rate card row 'L27' (y≈1323)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L28",
+     "vendor_text": "L28   Printed mono carton 3-colour, 120x      4.08",
+     "price": 4.08,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L28' (y≈1369)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    },
+    {
+     "rfx_line_id": "L29",
+     "vendor_text": "L29   Edge protector L-angle 50x50x1000      11.45",
+     "price": 11.45,
+     "currency": "INR",
+     "price_unit": "per_piece",
+     "pack_size": null,
+     "source": "photo, rate card row 'L29' (y≈1415)",
+     "confidence": 0.95,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Vendor used the RFx line code",
+     "price_basis_note": null
+    }
+   ],
+   "questionnaire": [
+    {
+     "qid": "Q1",
+     "answer": "Yes, copy attached (valid till Mar 2027)",
+     "status": "yes",
+     "evidence": "email item 1"
+    },
+    {
+     "qid": "Q2",
+     "answer": "Partially, ~50% recycled kraft",
+     "status": "partial",
+     "evidence": "email item 2"
+    },
+    {
+     "qid": "Q3",
+     "answer": "420 MT per month",
+     "status": "yes",
+     "evidence": "email item 3"
+    },
+    {
+     "qid": "Q4",
+     "answer": "45 days credit ok",
+     "status": "yes",
+     "evidence": "email item 4"
+    },
+    {
+     "qid": "Q5",
+     "answer": "Yes, every lot",
+     "status": "yes",
+     "evidence": "email item 5"
+    },
+    {
+     "qid": "Q6",
+     "answer": "12 days",
+     "status": "no",
+     "evidence": "email item 6"
+    }
+   ],
+   "attachments": [
+    {
+     "name": "OmSai_ISO9001.pdf",
+     "kind": "ISO 9001 certificate",
+     "valid_until": "2027-03-31"
+    }
+   ],
+   "flags": [
+    {
+     "type": "missing_lines",
+     "detail": "Quoted 27 of 30 lines: no L19, L20 (7-ply) or L30 (stretch film).",
+     "source": "email"
+    },
+    {
+     "type": "ambiguity",
+     "detail": "Photo taken at an angle; L13 price has a blurred digit.",
+     "source": "photo row L13"
+    },
+    {
+     "type": "other",
+     "detail": "Freight 'extra at actuals' with no rate given.",
+     "source": "photo header"
+    }
+   ]
+  },
+  "E": {
+   "vendor": {
+    "name": "Raj Corrugated Products",
+    "quote_ref": null,
+    "quote_date": "2026-12-09",
+    "valid_until": null
+   },
+   "document_type": "quote",
+   "currency": "INR",
+   "terms": {
+    "gst": {
+     "treatment": "unknown",
+     "rate_pct": 18,
+     "evidence": "Not stated; assumed exclusive like last year's PO"
+    },
+    "freight": {
+     "treatment": "extra_unspecified",
+     "pct": null,
+     "evidence": "Raj_email_1: 'freight extra'"
+    },
+    "payment": {
+     "terms_text": "as usual (last year: Net 45)",
+     "advance_pct": 0,
+     "credit_days": 45,
+     "evidence": "Raj_email_2: 'Payment as usual'"
+    },
+    "discounts": [],
+    "lead_time_days": null
+   },
+   "stated_total": null,
+   "lines": [
+    {
+     "rfx_line_id": "L01",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.86,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L02",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.86,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L03",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.86,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L04",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.86,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L05",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.86,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L06",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.86,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L07",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.86,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L08",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.7,
+     "alternatives": [
+      {
+       "price": null,
+       "price_unit": "same_as_last_year",
+       "reason": "Die-cut mailers/trays may not be covered by the generic '3-ply' rate"
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece. Die-cut items usually carry a higher per-kg rate; coverage assumed."
+    },
+    {
+     "rfx_line_id": "L09",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.7,
+     "alternatives": [
+      {
+       "price": null,
+       "price_unit": "same_as_last_year",
+       "reason": "Die-cut mailers/trays may not be covered by the generic '3-ply' rate"
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece. Die-cut items usually carry a higher per-kg rate; coverage assumed."
+    },
+    {
+     "rfx_line_id": "L10",
+     "vendor_text": "38 for the 3-ply",
+     "price": 38.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '38 for the 3-ply'",
+     "confidence": 0.7,
+     "alternatives": [
+      {
+       "price": null,
+       "price_unit": "same_as_last_year",
+       "reason": "Die-cut mailers/trays may not be covered by the generic '3-ply' rate"
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 3-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece. Die-cut items usually carry a higher per-kg rate; coverage assumed."
+    },
+    {
+     "rfx_line_id": "L11",
+     "vendor_text": "₹42/kg for the 5-ply",
+     "price": 42.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '₹42/kg for the 5-ply'",
+     "confidence": 0.88,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 5-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L12",
+     "vendor_text": "₹42/kg for the 5-ply",
+     "price": 42.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '₹42/kg for the 5-ply'",
+     "confidence": 0.88,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 5-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L13",
+     "vendor_text": "₹42/kg for the 5-ply",
+     "price": 42.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '₹42/kg for the 5-ply'",
+     "confidence": 0.88,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 5-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L14",
+     "vendor_text": "₹42/kg for the 5-ply",
+     "price": 42.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '₹42/kg for the 5-ply'",
+     "confidence": 0.88,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 5-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L15",
+     "vendor_text": "₹42/kg for the 5-ply",
+     "price": 42.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '₹42/kg for the 5-ply'",
+     "confidence": 0.88,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 5-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L16",
+     "vendor_text": "₹42/kg for the 5-ply",
+     "price": 42.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '₹42/kg for the 5-ply'",
+     "confidence": 0.88,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 5-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L17",
+     "vendor_text": "₹42/kg for the 5-ply",
+     "price": 42.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '₹42/kg for the 5-ply'",
+     "confidence": 0.88,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 5-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece."
+    },
+    {
+     "rfx_line_id": "L18",
+     "vendor_text": "₹42/kg for the 5-ply",
+     "price": 42.0,
+     "currency": "INR",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_1: '₹42/kg for the 5-ply'",
+     "confidence": 0.7,
+     "alternatives": [
+      {
+       "price": null,
+       "price_unit": "same_as_last_year",
+       "reason": "Printing is often charged extra over the plain per-kg rate"
+      }
+     ],
+     "spec_deviation": null,
+     "mapping_reason": "RFx line is 5-ply; rate given per kg",
+     "price_basis_note": "Per-kg rate applied using the RFx board weight per piece. Printed carton; whether print is included is not stated."
+    },
+    {
+     "rfx_line_id": "L19",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L20",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L21",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L22",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L23",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L24",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L25",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L26",
+     "vendor_text": "USD 0.70 per roll",
+     "price": 0.7,
+     "currency": "USD",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "Raj_email_2_imported",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Item description matches"
+    },
+    {
+     "rfx_line_id": "L27",
+     "vendor_text": "USD 1.04 per roll",
+     "price": 1.04,
+     "currency": "USD",
+     "price_unit": "per_roll",
+     "pack_size": null,
+     "source": "Raj_email_2_imported",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Item description matches"
+    },
+    {
+     "rfx_line_id": "L28",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L29",
+     "vendor_text": "rest same as last year",
+     "price": null,
+     "currency": "INR",
+     "price_unit": "same_as_last_year",
+     "pack_size": null,
+     "source": "Raj_email_1: 'rest same as last year'",
+     "confidence": 0.8,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Not 3-ply/5-ply box and not an imported item, so covered by 'rest same as last year'"
+    },
+    {
+     "rfx_line_id": "L30",
+     "vendor_text": "USD 1.87 per kg",
+     "price": 1.87,
+     "currency": "USD",
+     "price_unit": "per_kg",
+     "pack_size": null,
+     "source": "Raj_email_2_imported",
+     "confidence": 0.93,
+     "alternatives": [],
+     "spec_deviation": null,
+     "mapping_reason": "Item description matches"
+    }
+   ],
+   "questionnaire": [
+    {
+     "qid": "Q1",
+     "answer": "",
+     "status": "not_answered",
+     "evidence": "No questionnaire response received"
+    },
+    {
+     "qid": "Q2",
+     "answer": "",
+     "status": "not_answered",
+     "evidence": "No questionnaire response received"
+    },
+    {
+     "qid": "Q3",
+     "answer": "",
+     "status": "not_answered",
+     "evidence": "No questionnaire response received"
+    },
+    {
+     "qid": "Q4",
+     "answer": "",
+     "status": "not_answered",
+     "evidence": "No questionnaire response received"
+    },
+    {
+     "qid": "Q5",
+     "answer": "",
+     "status": "not_answered",
+     "evidence": "No questionnaire response received"
+    },
+    {
+     "qid": "Q6",
+     "answer": "",
+     "status": "not_answered",
+     "evidence": "No questionnaire response received"
+    }
+   ],
+   "attachments": [],
+   "flags": [
+    {
+     "type": "ambiguity",
+     "detail": "'rest same as last year' requires last year's PO prices; lines this vendor did not supply last year have no basis.",
+     "source": "Raj_email_1"
+    },
+    {
+     "type": "other",
+     "detail": "Questionnaire not returned; no certificates attached.",
+     "source": "Raj_email_1"
+    },
+    {
+     "type": "other",
+     "detail": "Imported items quoted in USD (CIF Nhava Sheva, delivered Pune).",
+     "source": "Raj_email_2_imported"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuoteDesk — Kill the Quote Spreadsheet (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="nav">
+    <div class="brand"><div class="logo">Q</div><div><b>QuoteDesk</b><span>RFX-2026-118 · Packaging</span></div></div>
+    <a href="#overview" data-r="overview"><span class="step">★</span>Overview</a>
+    <div class="sep"></div>
+    <a href="#rfx" data-r="rfx"><span class="step">1</span>RFx co-pilot</a>
+    <a href="#inbox" data-r="inbox"><span class="step">2</span>Dispatch &amp; inbox</a>
+    <a href="#extract" data-r="extract"><span class="step">3</span>Extraction</a>
+    <a href="#compare" data-r="compare"><span class="step">4</span>Comparison</a>
+    <a href="#review" data-r="review"><span class="step">!</span>Review queue <span class="badge" id="nav-review">0</span></a>
+    <a href="#questionnaire" data-r="questionnaire"><span class="step">✓</span>Questionnaire &amp; docs</a>
+    <a href="#analyst" data-r="analyst"><span class="step">5</span>Analyst chat</a>
+    <a href="#award" data-r="award"><span class="step">₹</span>Award &amp; memo</a>
+    <div class="sep"></div>
+    <a href="docs.html"><span class="step">?</span>Solution document</a>
+    <a href="#settings" data-r="settings"><span class="step">⚙</span>Settings &amp; API key</a>
+    <div class="foot">Prototype for a product take-home. Demo data is fabricated. <a href="https://github.com/aayushm1/quotedesk" target="_blank">Source</a></div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <h1 id="title">Overview</h1>
+      <div class="sp"></div>
+      <span id="modeBadge" class="mode snap"><span class="dot"></span><span id="modeText">Snapshot mode</span></span>
+      <button class="btn sm" onclick="location.hash='#settings'">⚙ Connect Claude</button>
+    </div>
+    <div class="page" id="page"></div>
+  </main>
+</div>
+<div class="drawer" id="drawer"></div>
+<div class="modal" id="modal"><div class="box"><div class="hd"><b id="modalTitle"></b><span class="sp" style="flex:1"></span><button class="btn sm" onclick="closeModal()">Close</button></div><div class="bd" id="modalBody"></div></div></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
