@@ -103,10 +103,11 @@ export function newContext() { return { qualifiedOnly: false, exclude: [], maxSh
 export function plan(question, ctx, grid) {
   const q = question.toLowerCase();
   const ids = Object.keys(grid.vendorInfo);
-  const vendorRe = new RegExp(`\\bvendor\\s*(${ids.join('|')})\\b|\\b(${ids.join('|')})\\b(?=\\s*(?:'s|and|,|or|\\)|$|\\?))`, 'gi');
+  // Vendor letters count only as capitals ("Vendor C", "B and D"); names need a whole-word match.
+  const vendorRe = new RegExp(`\\b[Vv]endors?\\s+(${ids.join('|')})\\b|\\b(${ids.join('|')})\\b(?=\\s*(?:'s|and|,|or|\\)|$|\\?))|(?<=(?:\\band|\\bor|,|&)\\s+)(${ids.join('|')})\\b`, 'g');
   const named = new Set();
-  for (const m of question.matchAll(vendorRe)) named.add((m[1] || m[2]).toUpperCase());
-  for (const v of Object.values(grid.vendorInfo)) if (q.includes(v.name.toLowerCase().split(' ')[0])) named.add(v.id);
+  for (const m of question.matchAll(vendorRe)) named.add(m[1] || m[2] || m[3]);
+  for (const v of Object.values(grid.vendorInfo)) { const w = v.name.toLowerCase().split(' ')[0]; if (w.length >= 4 && new RegExp(`\\b${w}\\b`).test(q)) named.add(v.id); }
   const changes = [];
   // Vendor letters must be written in capitals ("exclude E"), so "without a cap" is not read as vendor A.
   const lettersAfter = re => { const m = question.match(re); if (!m) return []; const clause = question.slice(m.index + m[0].length).split(/[.;?!]| but | then /i)[0]; return [...clause.matchAll(/\b([A-Z])\b/g)].map(z => z[1]).filter(v => ids.includes(v)); };
@@ -118,7 +119,7 @@ export function plan(question, ctx, grid) {
   const cap = q.match(/(cap|max(?:imum)?|no more than|at most|limit|more than)\D{0,30}?(\d{1,2})\s*%/);
   if (cap) { ctx.maxSharePct = +cap[2]; changes.push(`cap ${cap[2]}% per vendor`); }
   if (/(no|remove|without|drop|lift) (a |the |any )?cap/.test(q)) { ctx.maxSharePct = null; changes.push('no cap'); }
-  if (/(single|one|sole) (vendor|supplier|source)/.test(q)) { ctx.strategy = 'single'; changes.push('single vendor'); }
+  if (/(single|one|sole)[\s-](vendor|supplier|source)/.test(q)) { ctx.strategy = 'single'; changes.push('single vendor'); }
   if (/split|per line|cheapest per line|multi.?vendor|cherry/.test(q)) { ctx.strategy = 'split'; }
   const sc = { strategy: ctx.strategy, qualified_only: ctx.qualifiedOnly, exclude_vendors: [...ctx.exclude], max_share_pct: ctx.maxSharePct };
   const line = q.match(/\bl\s?-?(\d{1,2})\b|\bline\s*(\d{1,2})\b/);
@@ -128,6 +129,7 @@ export function plan(question, ctx, grid) {
   else if (intent(/why/) && intent(/exclud|disqualif|not qualif|fail|reject|left out/)) calls.push(['qualification_status', {}]);
   else if (intent(/export|csv|download|excel/)) calls.push(['export_csv', { what: intent(/award|allocation|split/) ? 'award' : 'comparison', scenario: sc }]);
   else if (intent(/sensitiv|uncertain|how sure|confiden|robust|trust|what could change|risk/)) calls.push(['sensitivity_check', sc]);
+  else if (intent(/issue|red flag|flag|problem|inject|suspicious|anomal|watch out|before (we )?award/)) calls.push(['open_issues', {}]);
   else if (intent(/what if|split|award|recommend|cheapest per line|allocat|scenario|cap|single vendor|one vendor|exclude|without|now |instead|go with|best option|should we/) || changes.length) { calls.push(['optimize_award', sc]); calls.push(['sensitivity_check', sc]); }
   else if (intent(/missing|no.?bid|didn.?t quote|not quote|coverage|gaps?|27 of/)) calls.push(['vendor_summary', {}]);
   else if (intent(/questionnaire|qualif|certif|iso|fsc|capacity|disqualif/)) calls.push(['qualification_status', {}]);
