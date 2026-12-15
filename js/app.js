@@ -1,8 +1,8 @@
-import * as E from './engine.js';
-import * as P from './prompts.js';
-import * as LLM from './llm.js';
-import * as AN from './analyst.js';
-import { toBlocks, toHTML, esc, kindOf } from './readers.js';
+import * as E from './engine.js?v=4';
+import * as P from './prompts.js?v=4';
+import * as LLM from './llm.js?v=4';
+import * as AN from './analyst.js?v=4';
+import { toBlocks, toHTML, esc, kindOf } from './readers.js?v=4';
 
 const VCOLOR = { A: '#0f766e', B: '#2563eb', C: '#9333ea', D: '#d97706', E: '#db2777', F: '#475569', G: '#65a30d', H: '#0891b2' };
 const S = {

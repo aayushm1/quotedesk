@@ -1,6 +1,6 @@
 // Analyst tools. The model (live mode) or the offline parser (snapshot mode) only
 // chooses which tool to call with which arguments; the numbers come from engine.js.
-import { optimize, sensitivity, comparisonRows, lastYearLanded, fmtCr, fmtINR, STATUS_LABEL } from './engine.js';
+import { optimize, sensitivity, comparisonRows, lastYearLanded, fmtCr, fmtINR, STATUS_LABEL } from './engine.js?v=4';
 
 const scenarioProps = {
   strategy: { type: 'string', enum: ['split', 'single'], description: "'split' = cheapest eligible vendor per line; 'single' = best single vendor for everything." },
