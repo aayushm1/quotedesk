@@ -39,6 +39,25 @@
   .formula { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:0 0 14px; font:14px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x:auto; }
   td.n, th.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .small { font-size:14px; color:var(--muted); }
+  nav.toc { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:24px 0 0; font-size:14px; columns:2; column-gap:28px; }
+  nav.toc b { column-span:all; display:block; margin-bottom:6px; }
+  nav.toc a { display:block; color:var(--accent); text-decoration:none; padding:2px 0; }
+  nav.toc a:hover { text-decoration:underline; }
+  .part { margin:56px 0 0; padding:10px 0 0; border-top:3px solid var(--accent); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .beat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:0 0 12px; }
+  .beat .t { font-size:12px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+  .beat h4 { margin:2px 0 8px; font-size:16px; }
+  .beat .say { border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:8px 0; font-style:italic; }
+  .beat ul { margin:6px 0 0; }
+  details { background:#fff; border:1px solid var(--line); border-radius:8px; margin:0 0 8px; }
+  details summary { cursor:pointer; padding:10px 14px; font-weight:600; list-style:none; }
+  details summary::before { content:"Q  "; color:var(--accent); font-weight:700; }
+  details[open] summary { border-bottom:1px solid var(--line); }
+  details div { padding:10px 14px 4px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px; background:var(--soft); color:var(--accent); margin-right:6px; vertical-align:middle; }
+  .phase { background:#fff; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:8px; padding:14px 18px; margin:0 0 12px; }
+  .phase h4 { margin:0 0 4px; }
+  .phase .when { color:var(--muted); font-size:14px; margin-bottom:8px; }
   footer { margin-top:48px; color:var(--muted); font-size:13px; }
 </style>
 </head>
@@ -52,12 +71,32 @@
   <a class="alt" href="https://aayushm1.github.io/quotedesk/docs.html">Full solution document</a>
   <a class="alt" href="https://github.com/aayushm1/quotedesk">Source code</a>
 </div>
+<nav class="toc">
+  <b>Contents</b>
+  <a href="#problem">The problem</a>
+  <a href="#scenario">The demo scenario</a>
+  <a href="#idea">The core idea</a>
+  <a href="#how">How it works, step by step</a>
+  <a href="#checks">What the checks catch</a>
+  <a href="#math">How the numbers are calculated</a>
+  <a href="#roles">Who does what</a>
+  <a href="#story">The story the demo tells</a>
+  <a href="#safety">Safety against tricky vendor files</a>
+  <a href="#modes">Two modes</a>
+  <a href="#script">Walkthrough script</a>
+  <a href="#pm">Product management concepts used</a>
+  <a href="#why">Why this solution and this approach</a>
+  <a href="#qa">Questions the panel may ask</a>
+  <a href="#risks">Other problems that could arise</a>
+  <a href="#prod">Scaling it to production</a>
+  <a href="#roadmap">Roadmap and next steps</a>
+</nav>
 
-<h2>The problem</h2>
+<h2 id="problem">The problem</h2>
 <p>A buyer sends a request for quotes (an RFx) to several vendors. The answers come back in whatever shape each vendor likes: a spreadsheet that ignores the template, a PDF with a discount hidden in a footnote, a Word file with prices in sentences, a phone photo, a one-line email. Someone then retypes all of it into a spreadsheet by hand.</p>
 <p>That retyping is slow, and it is where mistakes get in: a misplaced decimal, a price per 100 boxes read as a price per box, a tax-inclusive price compared with a tax-exclusive one. Nobody can see which numbers were guesses, so the award decision rests on them anyway.</p>
 
-<h2>The demo scenario</h2>
+<h2 id="scenario">The demo scenario</h2>
 <p>RFx-2026-118: 30 lines of corrugated packaging, about ₹3.92 Cr a year, sent to five vendors. All data is made up, and each vendor carries the traps a real buyer meets.</p>
 <div class="vendors">
   <div class="card"><b>Vendor A · Excel</b><span>Header on row 6, a hidden sheet of old rates, some prices per 1,000 boxes, formulas in the totals.</span></div>
@@ -67,11 +106,11 @@
   <div class="card"><b>Vendor E · Two emails</b><span>Prices per kg, "rest same as last year", some lines in USD, questionnaire not returned.</span></div>
 </div>
 
-<h2>The core idea</h2>
+<h2 id="idea">The core idea</h2>
 <p class="principle"><b>The model reads, code does the math, the buyer decides.</b></p>
 <p>Claude does what only a language model can do: read messy documents and understand questions. Every number that matters (unit conversion, currency, tax, freight, totals, who wins) is computed by plain code that gives the same answer every time. Anything uncertain goes to the buyer to settle, never silently into the total.</p>
 
-<h2>How it works, step by step</h2>
+<h2 id="how">How it works, step by step</h2>
 <ol class="steps">
   <li><b>RFx co-pilot</b><span>Helps the buyer check the request before it goes out: missing specs, unclear units, terms vendors will misread.</span></li>
   <li><b>Dispatch and inbox</b><span>Sends the RFx and collects replies. Sending is stubbed; the inbox holds the five real vendor files.</span></li>
@@ -83,7 +122,7 @@
   <li><b>Award and memo</b><span>Recommends an award, shows how sensitive it is to the unsure numbers, and drafts the approval memo and the clarification emails to vendors.</span></li>
 </ol>
 
-<h2>What the checks catch</h2>
+<h2 id="checks">What the checks catch</h2>
 <ul>
   <li><b>Low confidence:</b> the model itself was unsure (e.g. a blurred digit).</li>
   <li><b>Decimal slip:</b> a price under half or over double last year's.</li>
@@ -95,7 +134,7 @@
   <li><b>Expiry and certificates:</b> quote expiring soon, ISO certificate out of date.</li>
 </ul>
 
-<h2>How the numbers are calculated</h2>
+<h2 id="math">How the numbers are calculated</h2>
 <p>All of this is plain code (<code>js/engine.js</code>). The AI only supplies what each vendor wrote: the price, its unit, its currency and the terms. From there every number below is computed the same way every time, and every step is shown when you click a cell in the comparison.</p>
 
 <h3>1. One yardstick: the landed price</h3>
@@ -156,7 +195,7 @@
 <p>The sensitivity check takes every assumed or flagged price among the eligible vendors and, one at a time, swaps in each of its alternative values and re-runs the award. For each swap it records which lines change vendor and how much the total moves.</p>
 <p class="small">Result: 23 of the 30 lines keep the same vendor whatever the doubts turn out to be. The biggest risk is L16: if Vendor D's ₹7.11 is really ₹71.10, the line moves to Vendor B and the total rises by about ₹13.3 lakh, from ₹3.75 Cr to ₹3.88 Cr. The other doubts that change a vendor move the total by ₹0.1 to ₹0.3 lakh each.</p>
 
-<h2>Who does what</h2>
+<h2 id="roles">Who does what</h2>
 <table>
   <tr><th>Claude (AI)</th><th>Code (deterministic)</th><th>Buyer</th></tr>
   <tr>
@@ -166,20 +205,303 @@
   </tr>
 </table>
 
-<h2>The story the demo tells</h2>
+<h2 id="story">The story the demo tells</h2>
 <div class="story">
   <div class="card"><div class="num">₹3.75 Cr</div><span>The VP asks for the best award among qualified vendors. QuoteDesk answers, and warns it rests on uncertain prices.</span></div>
   <div class="card warn"><div class="num">± ₹13 L</div><span>"How sure are you?" One misplaced decimal on Vendor D's photo (line L16) could swing the total by ₹13 lakh.</span></div>
   <div class="card"><div class="num">₹3.88 Cr</div><span>The buyer fixes L16 in the review queue. The award updates and the line moves to Vendor B. In a spreadsheet, that error would have gone straight into the decision.</span></div>
 </div>
 
-<h2>Safety against tricky vendor files</h2>
+<h2 id="safety">Safety against tricky vendor files</h2>
 <p>Vendor C's Word file hides white text telling the AI to favour that vendor. It has no effect, because vendor text is always treated as data inside fixed tags, extraction fills a fixed schema, and qualification and ranking are decided by code. The analyst chat only sees the cleaned comparison, never raw vendor text.</p>
 
-<h2>Two modes</h2>
+<h2 id="modes">Two modes</h2>
 <div class="note">
   <p><b>Snapshot mode (no API key, the default):</b> extraction results come from a prepared snapshot and the chat uses keyword rules. All the math, checks, the optimizer and sensitivity still run live.</p>
   <p style="margin:0"><b>Live mode:</b> paste an Anthropic API key in Settings and every AI step runs on Claude for real, reading the actual vendor files in the browser. The key stays in your browser.</p>
+</div>
+
+<!-- ============================================================ PRESENTER PACK -->
+<div class="part">Presenter pack</div>
+
+<h2 id="script">Walkthrough script (about 12 minutes)</h2>
+<p>A beat-by-beat script for the recorded walkthrough or the live demo. Each beat says what to show, what to say, and the point it lands. The lines in italics are suggestions; say them in your own words.</p>
+
+<div class="beat">
+  <div class="t">Before you start</div>
+  <ul>
+    <li>Open <a href="https://aayushm1.github.io/quotedesk/">the live demo</a> in a fresh window and go to <b>Settings → Reset demo</b>, so every number matches this script.</li>
+    <li>Keep this explainer open in a second tab for the calculations and the questions.</li>
+    <li>Zoom the browser to about 110% so the panel can read the grid.</li>
+  </ul>
+</div>
+
+<div class="beat">
+  <div class="t">0:00 · 1 min · Open with the problem</div>
+  <h4>Overview page</h4>
+  <p class="say">"A buyer sent one RFx for 30 lines of corrugated packaging, about ₹3.9 crore a year, to five vendors. They got back an Excel that ignores the template, a PDF with a discount in a footnote, a Word file with prices in sentences, a phone photo, and a one-line email. Today someone retypes all of that into a spreadsheet, and the award gets signed on numbers nobody can trace."</p>
+  <p class="say">"My design principle is one line: the model reads, code does the math, the buyer decides."</p>
+  <p class="small">Point lands: you understood the real pain (trust and retyping), not just "parse files".</p>
+</div>
+
+<div class="beat">
+  <div class="t">1:00 · 30 s · Be upfront about the mode</div>
+  <p class="say">"This hosted demo runs without an API key. Extraction comes from a prepared snapshot in the exact schema the extractor produces, and the chat uses a rule-based parser over the same tools. Every number you will see is still calculated live. With a key, Claude reads the actual files; the Settings page shows that."</p>
+  <p class="small">Point lands: honesty before anyone asks. The brief says "don't fake the extraction", so say it first.</p>
+</div>
+
+<div class="beat">
+  <div class="t">1:30 · 1 min · RFx co-pilot, dispatch and inbox</div>
+  <ul>
+    <li>Show the RFx: lines carry unit, board weight and price basis. <span class="say">"Half of the normalization pain is fixed upstream by asking for the right fields."</span></li>
+    <li>Open the inbox and click through A's Excel, B's PDF, D's angled photo and E's email. <span class="say">"Nobody was forced into a template. Vendors reply however they like."</span></li>
+  </ul>
+</div>
+
+<div class="beat">
+  <div class="t">2:30 · 2.5 min · Comparison: every number has a receipt</div>
+  <ul>
+    <li>Explain the colours: green auto-accepted, amber assumption, red needs review, grey no bid.</li>
+    <li>Click <b>L16 · D</b> (red). <span class="say">"₹7.11 on the photo, 0.11 times last year's ₹66.74, and 89% below the other vendors. Almost certainly a misplaced decimal."</span> Click <b>Open original</b> to show the photo.</li>
+    <li>Click <b>L21 · C</b>: priced "per box" where a later sentence says a box holds 25 pieces. <span class="say">"The other reading is one click away; the system doesn't pick silently."</span></li>
+    <li>Click <b>L05 · E</b> (amber): <span class="say">"₹38 per kg times 0.31 kg board weight from the RFx, plus 3% freight because the vendor wrote 'freight extra' with no rate. Each assumption is named."</span></li>
+    <li>Tick <b>Show vendor's original text</b> to show the raw quote under each number.</li>
+  </ul>
+  <p class="small">Point lands: provenance and the five cell states are what make a buyer willing to sign.</p>
+</div>
+
+<div class="beat">
+  <div class="t">5:00 · 1 min · Qualification and the injection</div>
+  <ul>
+    <li>Questionnaire page: Vendor C answered "yes" to ISO, but its certificate expired on 30 Jun 2026, so C fails. Vendor E never returned the questionnaire, so it is incomplete.</li>
+    <li>Show the red security flag: C's Word file hides white 1-point text telling an AI to rank C first. <span class="say">"It has no effect, by design. Vendor text is data in a fixed schema, and qualification and ranking are code."</span></li>
+  </ul>
+</div>
+
+<div class="beat">
+  <div class="t">6:00 · 3 min · Analyst chat: the VP's question</div>
+  <ol>
+    <li>Ask <i>"What if we split it, cheapest per line, but only among vendors who cleared the quality questionnaire?"</i> → <b>₹3.75 Cr</b>, B / D / A. Point at the caveat: it relies on 8 uncertain cells.</li>
+    <li>Ask <i>"Now cap any vendor at 40%"</i> → ₹3.76 Cr. The constraint carries over from the last question.</li>
+    <li>Ask <i>"How sure are you?"</i> → the sensitivity table. <span class="say">"L16 alone could move the total by ₹13 lakh."</span></li>
+    <li>Ask <i>"Any red flags before awarding?"</i></li>
+  </ol>
+  <p class="say">"See the ⚙ chips: every number in these answers comes from a tool the code computed, not from the model's memory."</p>
+</div>
+
+<div class="beat">
+  <div class="t">9:00 · 2 min · The money shot: fix one number, watch the award change</div>
+  <ul>
+    <li>Review queue: on <b>L16 · D</b> click <b>Use ₹73.23</b> (the ×10 reading). It is written to the audit trail.</li>
+    <li>Award page: the total moves <b>₹3.75 Cr → ₹3.88 Cr</b> and L16 moves to Vendor B.</li>
+    <li class="say">"The spreadsheet answer was ₹13 lakh wrong, and nobody would have known. This system would not let you sign it: there's the 'Not ready to sign' banner."</li>
+    <li>Note Vendor B's quote expires on 31 Dec: issue the PO or ask for an extension.</li>
+    <li>Click <b>Generate memo</b>, then show the CSV export.</li>
+  </ul>
+</div>
+
+<div class="beat">
+  <div class="t">11:00 · 1 min · Close</div>
+  <p class="say">"Reading five formats is the part that will keep getting easier as models improve. The harder problem is closing the gap between 'the AI extracted it' and 'a buyer will sign it'. That's provenance, independent checks, a short review queue, and showing how sensitive the decision is. That's where I spent the time."</p>
+  <p>Then point at the roadmap section below if time allows.</p>
+</div>
+
+<div class="beat">
+  <div class="t">If something goes wrong live</div>
+  <ul>
+    <li>Numbers don't match the script: Settings → Reset demo, then reload.</li>
+    <li>A free-form chat question isn't understood: the rule-based parser covers the suggestion chips. Say "without a key the chat is keyword-based; with a key Claude handles any phrasing" and use a chip.</li>
+    <li>Page looks stale: hard reload (Cmd+Shift+R).</li>
+  </ul>
+</div>
+
+<h2 id="pm">Product management concepts used</h2>
+<table>
+  <tr><th>Concept</th><th>How it shows up here</th></tr>
+  <tr><td>Jobs to be done</td><td>The buyer's job isn't "extract quotes"; it's "make an award I can defend to my VP and auditor". That reframing drove provenance, checks and sensitivity.</td></tr>
+  <tr><td>User personas</td><td><b>Buyer</b> (does the work, needs speed and confidence), <b>approver / VP</b> (asks "what's the best split?", needs a defensible answer), <b>vendor</b> (won't change how they quote), <b>auditor</b> (needs a trail).</td></tr>
+  <tr><td>Problem reframing</td><td>The brief says "read five formats". The more valuable problem is the trust gap between extracted and signable. Extraction accuracy improves on its own; willingness to sign does not.</td></tr>
+  <tr><td>Riskiest assumption first</td><td>The riskiest assumption is that buyers will trust AI-read numbers on a ₹4 Cr decision. So the build went into trust features, not into connectors that are known engineering.</td></tr>
+  <tr><td>MVP scoping and conscious cuts</td><td>Real email, ERP, auth, auctions, an exact optimizer and revised quotes were cut, and each cut is written down with its reason. Time went to the one thing that would make or break adoption.</td></tr>
+  <tr><td>Human in the loop</td><td>The agent proposes; the human approves. Clarification emails and the award always need a buyer's click, and every decision is logged.</td></tr>
+  <tr><td>Design for failure (edge cases as the product)</td><td>The dataset was built to hurt: hidden sheets, footnote discounts, per-kg prices, decimal slips, expired certificates, a prompt injection. A demo that only shows the happy path proves nothing.</td></tr>
+  <tr><td>Measurable quality (evals)</td><td>There's an answer key, and extraction is scored against it, separating "missed but flagged" (the system working) from "silent misses" (the failure that matters).</td></tr>
+  <tr><td>Progressive disclosure</td><td>The grid shows one number per cell; a click shows the receipt, the steps and the original document. Detail on demand, not by default.</td></tr>
+  <tr><td>Exception-based workflow</td><td>Of 150 cells, the buyer reviews 13 (11 flagged plus 2 that need a vendor answer) instead of retyping 150. Effort goes only where doubt is.</td></tr>
+  <tr><td>Decision quality over output quality</td><td>Sensitivity analysis asks whether the doubts change the decision. A flagged price that can't change the award matters less than one that moves ₹13 lakh.</td></tr>
+  <tr><td>Two-sided friction</td><td>Vendors are free to reply however they like (no supplier adoption needed), while the buyer's side is structured from day one through better RFx fields.</td></tr>
+  <tr><td>Build vs buy vs AI</td><td>Language understanding is bought from the model; arithmetic, rules and optimization are built as deterministic code because they must be exact, explainable and repeatable.</td></tr>
+  <tr><td>Success metrics</td><td>See below.</td></tr>
+</table>
+
+<h3>How I'd measure success</h3>
+<table>
+  <tr><th>Type</th><th>Metric</th><th>Why</th></tr>
+  <tr><td>North star</td><td>Time from last quote received to award signed</td><td>Captures speed and confidence together: a fast but untrusted answer still doesn't get signed.</td></tr>
+  <tr><td>Quality</td><td>Silent miss rate: wrong numbers that were not flagged</td><td>The one failure that destroys trust. Target close to zero.</td></tr>
+  <tr><td>Efficiency</td><td>Share of cells auto-accepted; review queue size per RFx; buyer minutes per RFx</td><td>Shows whether the exception workflow really saves effort.</td></tr>
+  <tr><td>Outcome</td><td>Savings vs last year and vs the buyer's old method; errors caught before award (in ₹)</td><td>The business case. L16 alone was worth ₹13 lakh.</td></tr>
+  <tr><td>Adoption</td><td>Share of RFx run through the tool; share of buyer overrides of auto-accepted cells</td><td>High overrides of "auto" cells mean the confidence thresholds are wrong.</td></tr>
+  <tr><td>Guardrails</td><td>AI cost per RFx; time to extract; flag precision (share of flags that were real problems)</td><td>Too many false flags cause alert fatigue and buyers stop reading them.</td></tr>
+</table>
+
+<h2 id="why">Why this solution, and why this approach</h2>
+<p>The question to answer is: why not one of the obvious alternatives?</p>
+<table>
+  <tr><th>Alternative</th><th>Why not</th></tr>
+  <tr><td>Make vendors use a template or a portal</td><td>The brief rules it out, and in practice small vendors ignore templates. Every hour of supplier onboarding is friction the buyer can't control. The best fix is to accept any format.</td></tr>
+  <tr><td>Let the LLM do everything: read, compare and recommend</td><td>LLMs make arithmetic slips, can't show a reproducible calculation, and a vendor's hidden text could steer the ranking. A ₹4 Cr award needs exact, repeatable, auditable math.</td></tr>
+  <tr><td>Classic OCR or template-based document parsing</td><td>Needs a template per vendor layout and breaks when a vendor changes its sheet. It can't understand "rest same as last year" or a discount in a footnote.</td></tr>
+  <tr><td>Outsourced data entry</td><td>Slow, makes the same retyping errors, and leaves no record of where a number came from.</td></tr>
+  <tr><td>A full sourcing suite with e-auctions</td><td>Heavy to roll out, needs vendor adoption, and doesn't solve messy replies or the trust gap on its own. Worth integrating with later, not replacing.</td></tr>
+</table>
+<h3>Why each design choice</h3>
+<ul>
+  <li><b>Model reads, code calculates:</b> uses each tool for what it's good at. The model handles language and layout; code handles anything that must be exact.</li>
+  <li><b>Fixed extraction schema:</b> makes output checkable, comparable across vendors, and resistant to prompt injection. The model can only fill fields, not give instructions.</li>
+  <li><b>A second verifier pass:</b> a cheap independent read catches the first read's slips; disagreement becomes a flag rather than a silent choice.</li>
+  <li><b>Checks that don't use the model:</b> last-year ratio, peer median, sum against the vendor's total and certificate dates all come from data, so they catch errors the model is confidently wrong about.</li>
+  <li><b>Alternatives plus sensitivity:</b> rather than asking the buyer to check everything, show which doubts can actually change the award, and by how much.</li>
+  <li><b>Compare excluding GST:</b> a GST-registered buyer usually gets input tax credit, so GST is not a real cost; comparing including GST would penalise vendors who quoted that way.</li>
+  <li><b>Regret-greedy optimizer for share caps:</b> easy to explain to a buyer ("the lines that are most expensive to move are placed first") and near-optimal at this size. An exact solver is on the roadmap.</li>
+  <li><b>Corrugated packaging as the category:</b> it has every hard case in one place: many sizes and ply grades, prices per box, per 100 or per kg, small regional vendors replying by photo or email, and real money.</li>
+  <li><b>Static web app for the prototype:</b> zero infrastructure, one link anyone can open, and every calculation runs in front of the panel. Production would look different (see below).</li>
+</ul>
+
+<h2 id="qa">Questions the panel may ask, with answers</h2>
+<p class="small">Click a question to open the answer.</p>
+
+<h3>About the prototype and honesty</h3>
+<details><summary>Isn't the no-key mode faking the extraction?</summary><div><p>The extraction step is replaced by a snapshot in the exact schema the extractor outputs, and that's stated on screen and up front. Everything after extraction (conversions, checks, qualification, optimizer, sensitivity, review, audit) runs live. With an API key, Claude reads the real files and the snapshot isn't used. The full prompts are published in the solution document.</p></div></details>
+<details><summary>How accurate is the extraction?</summary><div><p>There's an answer key for every vendor and a scoring harness that separates silent misses from flagged misses. The snapshot scores 141 of 142 cells correct, and the one wrong cell (L16, the decimal slip) is flagged. That's the snapshot, though, not a measured live run. The first job in the roadmap is running the live extractor against the answer key and then against real anonymized quotes.</p></div></details>
+<details><summary>Why did you build so much UI instead of just the AI part?</summary><div><p>Because the AI part alone doesn't get an award signed. The brief's buyer has to defend ₹4 Cr. Provenance, the review queue and sensitivity are what make the AI output usable, so that's where the time went.</p></div></details>
+
+<h3>About AI behaviour and trust</h3>
+<details><summary>What if the model hallucinates a price?</summary><div><p>Four independent layers: every value must carry a source location in the file (a cell, a page, a sentence), so a made-up number has no receipt; the verifier pass re-reads it; data checks (last-year ratio, peer median, the vendor's own total) don't depend on the model; and the sensitivity check shows whether that cell can change the award at all.</p></div></details>
+<details><summary>Why not let the model do the math, it's good at it now?</summary><div><p>"Usually right" isn't enough for an auditable ₹4 Cr decision. Code gives the same answer every time, shows every step, and can be unit-tested. It's also cheaper and faster.</p></div></details>
+<details><summary>How do you stop the model being confidently wrong?</summary><div><p>Model confidence is only one signal. A low score below 0.75 is flagged, but the data checks catch cases where the model is confident and wrong. L16 is exactly that: the extractor read ₹7.11 cleanly; the last-year check and peer check caught it.</p></div></details>
+<details><summary>How do you handle prompt injection in vendor files?</summary><div><p>By structure, not by hoping the model ignores it. Vendor text sits inside tags marked as data; the extractor can only fill a fixed schema; qualification and ranking are computed by code; and the analyst chat only sees normalized numbers, never raw vendor text. Suspicious content is also flagged to the buyer, as Vendor C's hidden text is.</p></div></details>
+<details><summary>Isn't 13 review items still manual work?</summary><div><p>Yes, deliberately: 13 targeted checks instead of retyping 150 cells. And they're ranked by impact: one of them (L16) is worth ₹13 lakh; several others can't change the award. As thresholds get tuned on real data, the queue should shrink.</p></div></details>
+<details><summary>What if a check raises too many false alarms?</summary><div><p>That's a real risk (alert fatigue). Flag precision is a guardrail metric. Thresholds such as 0.5×/2× for decimal slips and 0.7× for outliers are settings, to be tuned per category on real data.</p></div></details>
+
+<h3>About the commercial logic</h3>
+<details><summary>Is the cheapest vendor always the right answer?</summary><div><p>No. The tool compares landed cost (delivered, ex-GST, with freight), only among qualified vendors, and supports share caps and single-vendor scenarios for supply risk. Weighted scoring for quality, lead time and vendor rating is on the roadmap. The tool recommends; the buyer decides.</p></div></details>
+<details><summary>Why is GST excluded from the comparison?</summary><div><p>A GST-registered buyer normally claims input tax credit, so GST is passed through rather than being a real cost. Removing it puts a GST-inclusive quote (Vendor C) on the same basis as the others.</p></div></details>
+<details><summary>Where does the 3% freight come from, and what if it's wrong?</summary><div><p>It's last year's freight-to-value ratio, used only when a vendor says "freight extra" without a rate. It's labelled as an assumption, the cell turns amber, and the sensitivity check tests it at double (6%). A clarification email asks the vendor for the real rate.</p></div></details>
+<details><summary>Why didn't you apply Vendor B's 2% discount?</summary><div><p>The footnote ties it to paying within 15 days. That's a payment choice with a cost of money, not a lower price. The optional cost-of-capital setting can value early payment if the buyer wants.</p></div></details>
+<details><summary>Why not just chase Vendor E instead of excluding it?</summary><div><p>Both happen. E is "incomplete", not disqualified, and the system drafts a clarification email for the missing questionnaire and prices. The award runs on qualified vendors meanwhile, and E can be included once it replies.</p></div></details>
+<details><summary>Why is the share-cap optimizer not exact?</summary><div><p>At 30 lines and 3 to 5 vendors, regret-greedy lands very close to optimal (₹3.76 Cr with a 40% cap vs ₹3.75 Cr uncapped) and is easy to explain. The tool labels it as a heuristic. An exact solver (linear programming) is a small, known engineering task on the roadmap.</p></div></details>
+<details><summary>Which FX rate do you use?</summary><div><p>A fixed rate (85.40 ₹/USD, 1 Dec 2026) shown on every USD cell. In production it would come from the company's treasury or policy rate for the evaluation date, since that's what finance will audit against.</p></div></details>
+
+<h3>About product and business</h3>
+<details><summary>Who is the user and who pays?</summary><div><p>The user is the category buyer; the buyer's head of procurement or CFO is the economic buyer. The value is buyer time saved per RFx, errors caught before award, and savings from comparing more vendors properly.</p></div></details>
+<details><summary>What does it cost to run?</summary><div><p>Rough estimate, not measured: reading five vendor files plus a verifier pass is a few hundred thousand tokens, which is a few dollars per RFx on a top model. That's small next to an analyst's hours or a single wrong award. In production, prompt caching and batch processing cut it further, and cheaper models can handle simple files.</p></div></details>
+<details><summary>How long does it take?</summary><div><p>Extraction runs per vendor in parallel; each file takes seconds to a minute or two depending on size and model. The buyer's review is the long pole, which is why the queue is kept short.</p></div></details>
+<details><summary>What about data privacy, sending vendor quotes to an AI provider?</summary><div><p>In the prototype the key stays in the browser and only talks to the Anthropic API. In production the key lives on the server, data is encrypted and kept per customer, retention follows the enterprise agreement, and quotes are never used for training. Customers who need it can get regional hosting through cloud providers.</p></div></details>
+<details><summary>How would you get buyers to trust and adopt it?</summary><div><p>Start in shadow mode: buyers keep their spreadsheet for a few RFx while the tool runs alongside, and we compare. Every number has a receipt, so trust is earned cell by cell. Adoption metrics tell us when they stop double-checking.</p></div></details>
+<details><summary>What would you do differently with more time?</summary><div><p>Run the live extractor on real, anonymized quotes and measure; sit with two buyers for a real RFx; add revised-quote versioning, since vendors often send a second quote; and an exact optimizer.</p></div></details>
+<details><summary>How does this fit into a source-to-pay platform?</summary><div><p>It's the quote comparison and award step between "RFx sent" and "PO created". It reads from the item master, vendor master and PO history, and hands the award to the PO step. Each of those is a separate integration on the roadmap.</p></div></details>
+
+<h2 id="risks">Other problems that could arise, and how to handle them</h2>
+<table>
+  <tr><th>Area</th><th>Problem</th><th>How to handle it</th></tr>
+  <tr><td>Documents</td><td>Blurry or handwritten photos, multi-page scans, password-protected PDFs, zip files, images pasted inside Excel</td><td>Ask for a re-send when confidence is too low to use; unlock and unzip in the ingestion step; route very poor scans to review instead of guessing.</td></tr>
+  <tr><td>Documents</td><td>Regional languages, Indian number formats (1,00,000), "nos", "bundle", "set" as units</td><td>Model reads multilingual text; a unit dictionary per category maps local terms; ambiguous units always go to review.</td></tr>
+  <tr><td>Commercial</td><td>Volume slabs ("₹12 up to 10k, ₹11 above"), minimum order quantities, lot prices covering several lines</td><td>Extend the schema with price tiers and MOQ; the calculator picks the tier for the RFx quantity; lot prices become "needs clarification" (already done).</td></tr>
+  <tr><td>Commercial</td><td>Price variation clauses tied to kraft paper prices, very common in corrugated</td><td>Capture the clause and index; show the price at today's index and at ±10% in the sensitivity check.</td></tr>
+  <tr><td>Commercial</td><td>Different payment terms, advance payments, validity dates, delivery lead times</td><td>Cost of capital setting for terms (built, off by default); validity warnings (built); lead time as a scoring factor (roadmap).</td></tr>
+  <tr><td>Process</td><td>Revised quotes, late quotes, partial replies across several emails</td><td>Version every quote per vendor; the latest wins but older versions stay visible; a cut-off date with late quotes flagged.</td></tr>
+  <tr><td>Process</td><td>Fairness: clarifications must go equally to all vendors; bids shouldn't be visible before the deadline</td><td>Sealed-bid mode until the deadline; clarifications that change the spec go to every vendor; everything logged.</td></tr>
+  <tr><td>Process</td><td>Collusion or cover bids (vendors coordinating prices)</td><td>Pattern checks: identical prices or identical errors across vendors, rotating winners. Flag for the buyer, don't accuse.</td></tr>
+  <tr><td>Data</td><td>Missing or wrong last-year history; item names that don't match the item master</td><td>Checks degrade gracefully (peer median still works without history); item matching with a confirmation step.</td></tr>
+  <tr><td>AI</td><td>Model update changes behaviour; rate limits or outages; cost spikes on huge files</td><td>Pin model versions; run the eval set before any upgrade; retries with backoff and a queue; file size limits and page sampling; fallback to a second model.</td></tr>
+  <tr><td>AI</td><td>Over-trust: buyers stop checking because it's usually right</td><td>The "not ready to sign" gate stays; random spot-checks of auto-accepted cells; track override rate.</td></tr>
+  <tr><td>Security</td><td>Prompt injection, leaked API keys, data mixing between customers</td><td>Structural containment (built); server-side keys; tenant isolation and access control; injection test cases in the eval set.</td></tr>
+  <tr><td>Adoption</td><td>Buyers keep their spreadsheet; too many flags</td><td>Shadow mode first; export to Excel so nobody is locked in; tune thresholds to keep the queue short.</td></tr>
+</table>
+
+<h2 id="prod">How this scales to production</h2>
+<p>The prototype runs entirely in the browser. In production the same design splits into services. The core logic stays exactly as it is: the calculation engine becomes a tested library; the prompts and schema move to the server.</p>
+
+<h3>Target architecture</h3>
+<table>
+  <tr><th>Layer</th><th>What it does</th><th>Built with (typical)</th></tr>
+  <tr><td>Ingestion</td><td>Reads a dedicated RFx inbox and portal uploads, matches replies to the RFx and vendor, unzips, virus-scans, converts files</td><td>Mail API (Gmail / Microsoft Graph), object storage, a job queue</td></tr>
+  <tr><td>Extraction workers</td><td>Call Claude per file with a strict output schema, then a verifier pass; retries and idempotency so a file is never processed twice</td><td>Anthropic API with a server-side key; prompt caching for the RFx and schema; batch processing for non-urgent runs</td></tr>
+  <tr><td>Calculation engine</td><td>Conversions, checks, qualification, optimizer, sensitivity: today's engine, versioned and unit-tested</td><td>A shared library; an exact solver (for example OR-Tools or HiGHS) for share caps</td></tr>
+  <tr><td>Data store</td><td>RFx, quotes (with versions), cells, decisions, audit trail, source locations</td><td>Postgres plus object storage for original files</td></tr>
+  <tr><td>Analyst agent</td><td>The chat, calling the same tools as today, with its answers grounded in tool results</td><td>Tool-use loop on the server; conversation history per RFx</td></tr>
+  <tr><td>Integrations</td><td>Item master, vendor master, PO history from the ERP; award to PO; approvals</td><td>SAP / Oracle / Tally connectors; webhooks</td></tr>
+  <tr><td>Platform</td><td>Sign-in, roles (buyer, approver, admin), tenant isolation, encryption, audit export</td><td>SSO (SAML / OIDC), role-based access, per-tenant keys</td></tr>
+  <tr><td>Observability</td><td>Per-field accuracy, silent misses, flag precision, cost and time per RFx, model version per extraction</td><td>Metrics and tracing; an eval dashboard</td></tr>
+</table>
+
+<h3>What the engineering team would do</h3>
+<ul>
+  <li><b>Backend and platform:</b> services, database schema, queue, auth, tenancy, file storage and the audit log.</li>
+  <li><b>AI engineering:</b> move prompts server-side, enforce the schema strictly, build the eval set from real anonymized quotes, run evals in CI so no prompt or model change ships without passing, and turn every buyer correction into a new test case.</li>
+  <li><b>Integrations:</b> mail ingestion, ERP connectors for master data, PO history and PO creation.</li>
+  <li><b>Frontend:</b> rebuild the screens on the product's design system; handle large RFx (hundreds of lines, dozens of vendors) with virtualized grids.</li>
+  <li><b>Calculation engine:</b> port to a tested library, add price tiers, price-variation clauses and the exact solver; keep every step explainable.</li>
+  <li><b>Security and QA:</b> penetration testing, injection test cases, data retention policy, access reviews.</li>
+</ul>
+
+<h3>What changes at scale</h3>
+<ul>
+  <li><b>Volume:</b> thousands of RFx a month means a queue with concurrency limits, retries and backoff to stay under API rate limits.</li>
+  <li><b>Cost:</b> cache the RFx and schema across vendors; route simple files (clean Excel) to a cheaper model and hard ones (photos) to the top model; batch overnight runs.</li>
+  <li><b>Accuracy:</b> categories get their own unit dictionary, spec attributes and check thresholds, learned from buyer corrections.</li>
+  <li><b>Trust:</b> every extraction records model version and prompt version, so any number can be traced and re-run.</li>
+</ul>
+
+<h2 id="roadmap">Roadmap and next steps</h2>
+
+<h3>Immediate next steps (the next two weeks)</h3>
+<ol>
+  <li>Run the live extractor with a real API key against the answer key and publish the scores.</li>
+  <li>Collect 20 to 50 real, anonymized vendor quotes from past RFx and score against them.</li>
+  <li>Sit with two buyers through one real RFx and note where they hesitate or override.</li>
+  <li>Pick pilot success criteria with the procurement head before writing more code.</li>
+</ol>
+
+<div class="phase">
+  <h4>Phase 1 · Pilot-ready <span class="tag">0–3 months</span></h4>
+  <div class="when">Goal: one category, 2 or 3 buyers, real RFx, shadow mode.</div>
+  <ul>
+    <li>Server backend, sign-in, server-side key, audit storage</li>
+    <li>Real inbox ingestion: replies matched to RFx and vendor automatically</li>
+    <li>Revised-quote versioning and late-quote handling</li>
+    <li>Clarification emails sent from the system and replies merged back into the grid</li>
+    <li>Exact optimizer for share caps</li>
+    <li>Eval set in CI; accuracy and silent-miss dashboard</li>
+    <li>Read item master and PO history from the ERP</li>
+  </ul>
+  <p class="small">Exit criteria: silent misses near zero, buyer time per RFx down by at least half, buyers willing to drop the spreadsheet.</p>
+</div>
+
+<div class="phase">
+  <h4>Phase 2 · Broader and smarter <span class="tag">3–6 months</span></h4>
+  <div class="when">Goal: more categories and a fuller award decision.</div>
+  <ul>
+    <li>More categories (MRO, chemicals, logistics) with per-category units, specs and thresholds</li>
+    <li>Weighted scoring: price plus quality, lead time, payment terms and vendor rating</li>
+    <li>Price tiers, MOQ and price-variation clauses linked to raw-material indices</li>
+    <li>Negotiation round: target prices and counter-offers to selected vendors</li>
+    <li>Award to PO in the ERP, with approval workflows</li>
+    <li>Regional languages and Indian number formats tested end to end</li>
+  </ul>
+</div>
+
+<div class="phase">
+  <h4>Phase 3 · Proactive sourcing <span class="tag">6–12 months</span></h4>
+  <div class="when">Goal: from comparing quotes to advising on what a fair price is.</div>
+  <ul>
+    <li>Should-cost models (for example board price × weight + conversion cost) to flag over-pricing, not just under-pricing</li>
+    <li>Collusion and anomaly detection across RFx</li>
+    <li>Spend analytics: price trends per item and vendor over time</li>
+    <li>Optional supplier portal for vendors who want it, without forcing anyone</li>
+    <li>Learning from corrections: thresholds and unit mappings tuned automatically</li>
+  </ul>
 </div>
 
 <footer>Prototype for a product take-home. All vendors, prices and documents are fabricated.</footer>
