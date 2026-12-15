@@ -1,8 +1,8 @@
-import * as E from './engine.js?v=4';
-import * as P from './prompts.js?v=4';
-import * as LLM from './llm.js?v=4';
-import * as AN from './analyst.js?v=4';
-import { toBlocks, toHTML, esc, kindOf } from './readers.js?v=4';
+import * as E from './engine.js?v=5';
+import * as P from './prompts.js?v=5';
+import * as LLM from './llm.js?v=5';
+import * as AN from './analyst.js?v=5';
+import { toBlocks, toHTML, esc, kindOf } from './readers.js?v=5';
 
 const VCOLOR = { A: '#0f766e', B: '#2563eb', C: '#9333ea', D: '#d97706', E: '#db2777', F: '#475569', G: '#65a30d', H: '#0891b2' };
 const S = {
@@ -561,7 +561,7 @@ function narrate(res, parts, c) {
   if (res.optimize_award) {
     const r = res.optimize_award; const s = res.sensitivity_check;
     const excludedQ = Object.values(G.vendorInfo).filter(v => c.qualifiedOnly && v.qual.status !== 'pass');
-    let md = `**${c.strategy === 'single' ? 'Best single vendor' : 'Cheapest eligible vendor per line'}${c.qualifiedOnly ? ', qualified vendors only' : ''}${c.exclude.length ? ', excluding ' + c.exclude.join(', ') : ''}${c.maxSharePct ? `, max ${c.maxSharePct}% per vendor` : ''}: ${r.total_display}** a year (landed, ex-GST).\n\n`;
+    let md = `**${c.strategy === 'single' ? 'Best single vendor' : 'Cheapest eligible vendor per line'}${c.qualifiedOnly ? ', qualified vendors only' : ''}${c.exclude.length ? ', excluding ' + c.exclude.join(', ') : ''}${c.maxSharePct && c.strategy !== 'single' ? `, max ${c.maxSharePct}% per vendor` : ''}: ${r.total_display}** a year (landed, ex-GST).\n\n`;
     md += `- Versus last year on the same lines (${E.fmtCr(r.last_year_same_lines)}): **${r.saving_vs_last_year >= 0 ? 'saves ' + E.fmtCr(r.saving_vs_last_year) : 'costs ' + E.fmtCr(-r.saving_vs_last_year) + ' more'}** (${pct(-r.saving_vs_last_year_pct)}).\n`;
     if (typeof r.best_single_vendor === 'object') md += `- Best single eligible vendor for the same lines: ${vname(r.best_single_vendor.vendor)} at ${E.fmtCr(r.best_single_vendor.total)}${r.best_single_vendor.extra_cost_vs_this_award > 0 ? `, ${E.fmtCr(r.best_single_vendor.extra_cost_vs_this_award)} more than this award` : ''}.\n`;
     md += `- Split: ${Object.entries(r.share_by_vendor).sort((a, b) => b[1].total - a[1].total).map(([v, b]) => `**${v}** ${b.share_pct}% (${b.lines} lines)`).join(', ')}.\n`;
@@ -597,7 +597,8 @@ function narrate(res, parts, c) {
   if (res.compare_last_year) {
     const rows = res.compare_last_year.filter(r => r.best_now != null);
     const avg = rows.reduce((s, r) => s + r.change_pct, 0) / (rows.length || 1);
-    parts.push({ kind: 'text', md: `Cheapest current landed price vs last year, ${rows.length} lines: average change **${pct(avg)}**.` });
+    const left = res.compare_last_year.flatMap(r => r.unverified_quotes_left_out.map(v => `${r.line}/${v}`));
+    parts.push({ kind: 'text', md: `Cheapest current landed price vs last year, ${rows.length} lines: average change **${pct(avg)}**.${left.length ? ` Left out ${left.length} quote(s) still awaiting review (${left.join(', ')}), so a misread price can't distort the trend.` : ''}` });
     parts.push({ kind: 'chart', spec: { title: '% change vs last year (cheapest current quote)', type: 'bar', labels: rows.map(r => r.line), series: [{ name: '% change', data: rows.map(r => r.change_pct) }] } });
     parts.push({ kind: 'table', spec: { columns: ['Line', 'Last year ₹', 'Best now ₹', 'Vendor', 'Change %'], rows: rows.map(r => [r.line, r.last_year, r.best_now, r.vendor, r.change_pct]) } });
   }

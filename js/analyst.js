@@ -1,6 +1,6 @@
 // Analyst tools. The model (live mode) or the offline parser (snapshot mode) only
 // chooses which tool to call with which arguments; the numbers come from engine.js.
-import { optimize, sensitivity, comparisonRows, lastYearLanded, fmtCr, fmtINR, STATUS_LABEL } from './engine.js?v=4';
+import { optimize, sensitivity, comparisonRows, lastYearLanded, fmtCr, fmtINR, STATUS_LABEL } from './engine.js?v=5';
 
 const scenarioProps = {
   strategy: { type: 'string', enum: ['split', 'single'], description: "'split' = cheapest eligible vendor per line; 'single' = best single vendor for everything." },
@@ -17,7 +17,7 @@ export const TOOLS = [
   { name: 'optimize_award', description: 'Compute an award scenario: allocation per line, total, share per vendor, saving vs last year and vs the best single vendor, and which uncertain cells it relies on.', input_schema: { type: 'object', properties: scenarioProps, required: ['strategy'], additionalProperties: false } },
   { name: 'sensitivity_check', description: 'For an award scenario, replace each uncertain (review/assumed) cell with its alternative reading and report whether the award or total changes.', input_schema: { type: 'object', properties: scenarioProps, required: ['strategy'], additionalProperties: false } },
   { name: 'open_issues', description: 'All cells needing review, unresolved no-bids that need a clarification, and vendor-level flags (prompt injection, expiry, missing questionnaire).', input_schema: { type: 'object', properties: {}, additionalProperties: false } },
-  { name: 'compare_last_year', description: 'Per line: last year\'s landed price vs the cheapest current landed price (optionally among a set of vendors), with % change.', input_schema: { type: 'object', properties: { vendors: { type: 'array', items: { type: 'string' } }, group: { type: 'string' } }, additionalProperties: false } },
+  { name: 'compare_last_year', description: 'Per line: last year\'s landed price vs the cheapest current landed price that is not awaiting review (optionally among a set of vendors), with % change and the unverified quotes left out.', input_schema: { type: 'object', properties: { vendors: { type: 'array', items: { type: 'string' } }, group: { type: 'string' } }, additionalProperties: false } },
   { name: 'render_table', description: 'Show a table to the buyer. Use values from earlier tool results only.', input_schema: { type: 'object', properties: { title: { type: 'string' }, columns: { type: 'array', items: { type: 'string' } }, rows: { type: 'array', items: { type: 'array', items: { type: ['string', 'number', 'null'] } } } }, required: ['columns', 'rows'], additionalProperties: false } },
   { name: 'render_chart', description: 'Show a bar or doughnut chart to the buyer. Use values from earlier tool results only.', input_schema: { type: 'object', properties: { title: { type: 'string' }, type: { type: 'string', enum: ['bar', 'doughnut', 'horizontalBar'] }, labels: { type: 'array', items: { type: 'string' } }, series: { type: 'array', items: { type: 'object', properties: { name: { type: 'string' }, data: { type: 'array', items: { type: 'number' } } }, required: ['name', 'data'] } } }, required: ['type', 'labels', 'series'], additionalProperties: false } },
   { name: 'export_csv', description: 'Download a CSV for the buyer: the full comparison grid or the current award allocation.', input_schema: { type: 'object', properties: { what: { type: 'string', enum: ['comparison', 'award'] }, scenario: { type: 'object', properties: scenarioProps } }, required: ['what'], additionalProperties: false } },
@@ -85,7 +85,7 @@ export function runTool(name, args, grid, ui) {
     case 'compare_last_year': {
       const vs = args.vendors?.length ? args.vendors : Object.keys(grid.vendorInfo);
       let ls = rfx.lines; if (args.group) ls = ls.filter(l => l.group.toLowerCase().includes(args.group.toLowerCase()));
-      return ls.map(l => { const ly = lastYearLanded(grid.ctx, l); let best = null; for (const v of vs) { const p = grid.cells[l.id][v]?.landed; if (p != null && (!best || p < best.p)) best = { v, p }; } return { line: l.id, last_year: r2(ly), best_now: r2(best?.p), vendor: best?.v || null, change_pct: best && ly ? +(100 * (best.p - ly) / ly).toFixed(1) : null }; });
+      return ls.map(l => { const ly = lastYearLanded(grid.ctx, l); let best = null; const skipped = []; for (const v of vs) { const c = grid.cells[l.id][v]; const p = c?.landed; if (p == null) continue; if (c.status === 'review') { skipped.push(v); continue; } if (!best || p < best.p) best = { v, p }; } return { line: l.id, last_year: r2(ly), best_now: r2(best?.p), vendor: best?.v || null, change_pct: best && ly ? +(100 * (best.p - ly) / ly).toFixed(1) : null, unverified_quotes_left_out: skipped }; });
     }
     case 'render_table': ui?.table?.(args); return { shown: true };
     case 'render_chart': ui?.chart?.(args); return { shown: true };
