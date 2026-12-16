@@ -226,7 +226,7 @@ function pResponses() {
     <div class="who">${vchip(v.id, 'lg')}<div><b>${esc(v.name)}</b><span class="small muted">${esc(v.city || '')}</span></div></div>
     <div><div class="small" style="color:var(--ink-2);margin-bottom:10px">${HOW[v.format] || ''}</div><div class="files">${v.files.map(f => `<div class="file" onclick="app.openFile('${v.id}','${esc(f.name)}')">${ftype(f.name)}<span>${esc(f.name)}</span></div>`).join('')}</div></div></div>`).join('')}
   </div></div>
-  <div class="banner info"><span class="bi">i</span><span>The outbound and inbound emails are simulated for the demo. The eleven vendor files are real files, and they are what processing reads.</span></div>
+  <div class="banner info"><span class="bi">i</span><span>Sending and receiving email is simulated. The eleven vendor files are real files, and they are what processing reads.</span></div>
   ${pagenav('responses')}`;
 }
 
@@ -464,7 +464,7 @@ function accuracyCard() {
   const flagged = m => m.status === 'review' || m.status === 'nobid' || m.status === 'confirmed';
   const silent = Object.values(score).flatMap(s => s.misses.filter(m => !flagged(m)));
   return `<div class="card"><div class="ch"><h2>Accuracy against the answer key</h2><span class="sp"></span><span class="pill ${silent.length ? 'bad' : 'ok'}">${tot.ok} of ${tot.n} correct · ${silent.length} silent miss${silent.length === 1 ? '' : 'es'}</span></div>
-   <p class="sub">The demo dataset ships with the price each vendor really meant. A miss that was flagged for review is the system doing its job; a silent miss is the failure that matters.</p>
+   <p class="sub">This dataset ships with the price each vendor really meant. A miss that was flagged for review is the system doing its job; a silent miss is the failure that matters.</p>
    <table class="t"><thead><tr><th>Vendor</th><th class="r">Correct</th><th class="r">Missed, but flagged</th><th class="r">Silent misses</th><th>Detail</th></tr></thead><tbody>
    ${Object.entries(score).map(([vid, s]) => { const fl = s.misses.filter(flagged); const si = s.misses.length - fl.length; return `<tr><td>${vchip(vid)} &nbsp;${esc(G.vendorInfo[vid].name)}</td><td class="r num">${s.ok}/${s.n}</td><td class="r num">${fl.length}</td><td class="r num" style="color:${si ? 'var(--bad)' : 'inherit'}">${si}</td><td class="small muted">${s.misses.map(m => `${m.lid}: expected ${money(m.expected)}, read ${money(m.got)}, ${E.STATUS_LABEL[m.status].toLowerCase()}`).join('; ') || '—'}</td></tr>`; }).join('')}
    </tbody></table></div>`;
@@ -901,12 +901,12 @@ function openSettings() {
    <label class="switch" style="margin:4px 0 12px"><input type="checkbox" ${st.include_terms_cost ? 'checked' : ''} onchange="app.setS('include_terms_cost',this.checked)">Include the cost of payment terms against Net ${st.baseline_credit_days}</label>
    <label class="f">Cost of capital (% a year)<input type="number" step="0.5" value="${st.cost_of_capital_pct}" onchange="app.setS('cost_of_capital_pct',+this.value)"></label>
    <div class="hr"></div>
-   <div class="row"><div><b style="font-size:13px">Reset demo</b><div class="tiny muted">Clears processing, decisions, emails, chat and the memo.</div></div><span class="sp"></span><button class="btn danger" onclick="app.resetAll()">Reset demo</button></div>
+   <div class="row"><div><b style="font-size:13px">Reset workspace</b><div class="tiny muted">Clears processing, decisions, emails, chat and the memo.</div></div><span class="sp"></span><button class="btn danger" onclick="app.resetAll()">Reset</button></div>
    <div class="hr"></div>
-   <p class="tiny muted" style="margin:0">About this demo: the vendors and their files are fabricated. Their readings are prepared in advance in the extractor's output format and replayed on the Processing stage; units, currency, tax, freight, checks, qualification, the award and the memo are computed live in this browser.</p>`;
+   <p class="tiny muted" style="margin:0">About this data: the vendors and their files are sample data. Their readings are prepared in advance in the extractor's output format and replayed on the Processing stage; units, currency, tax, freight, checks, qualification, the award and the memo are computed live in this browser.</p>`;
   $('#modal').classList.add('open');
 }
-function resetAll() { if (!confirm('Reset the demo? This clears processing, decisions, emails, chat and the memo.')) return; localStorage.removeItem('qd_state_v6'); localStorage.removeItem('qd_state'); location.hash = '#overview'; location.reload(); }
+function resetAll() { if (!confirm('Reset the workspace? This clears processing, decisions, emails, chat and the memo.')) return; localStorage.removeItem('qd_state_v6'); localStorage.removeItem('qd_state'); location.hash = '#overview'; location.reload(); }
 
 // ------------------------------------------------------------------ CSV
 function csv(what, scArg) {

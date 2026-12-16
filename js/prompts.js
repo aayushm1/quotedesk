@@ -1,4 +1,4 @@
-// All model prompts live here; the solution document shows them in full.
+// All model prompts for the extraction and analysis steps live here.
 // Rule shared by every prompt: the model reads and interprets; deterministic code
 // does every unit conversion, total, ranking and optimisation.
 

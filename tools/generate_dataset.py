@@ -1,5 +1,5 @@
 """
-Generates the QuoteDesk demo dataset: one RFx (30 corrugated-packaging lines),
+Generates the QuoteDesk sample dataset: one RFx (30 corrugated-packaging lines),
 last year's PO history, five deliberately messy vendor replies in their real
 formats (xlsx, pdf, docx, phone photo, plain emails), certificates, an
 extraction snapshot in the extractor's output schema, and a ground-truth
