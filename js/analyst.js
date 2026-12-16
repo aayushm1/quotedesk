@@ -1,6 +1,6 @@
-// Analyst tools. The model (live mode) or the offline parser (snapshot mode) only
-// chooses which tool to call with which arguments; the numbers come from engine.js.
-import { optimize, sensitivity, comparisonRows, lastYearLanded, fmtCr, fmtINR, STATUS_LABEL } from './engine.js?v=5';
+// Analyst tools. The question parser only chooses which analysis to run with which
+// arguments; every number comes from engine.js.
+import { optimize, sensitivity, comparisonRows, lastYearLanded, fmtCr, fmtINR, STATUS_LABEL } from './engine.js?v=6';
 
 const scenarioProps = {
   strategy: { type: 'string', enum: ['split', 'single'], description: "'split' = cheapest eligible vendor per line; 'single' = best single vendor for everything." },
@@ -95,8 +95,8 @@ export function runTool(name, args, grid, ui) {
 }
 
 // ---------------------------------------------------------------------------
-// Offline parser: maps a question to tool calls with simple rules. It is a
-// fallback for running the demo without a key, not a substitute for the model.
+// Question parser: maps a plain-language question to analysis calls and keeps
+// the buyer's constraints (qualified only, exclusions, caps) across turns.
 // ---------------------------------------------------------------------------
 export function newContext() { return { qualifiedOnly: false, exclude: [], maxSharePct: null, strategy: 'split' }; }
 

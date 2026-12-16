@@ -1,5 +1,5 @@
-// Per-format readers. Each vendor file becomes (a) content blocks for the model and
-// (b) an HTML view for the buyer, so every extracted number can be traced to its source.
+// Per-format viewers. Each vendor file renders as HTML for the buyer, with the cited
+// source highlighted, so every extracted number can be traced back to where it came from.
 
 let XLSX = null, mammothLoaded = null;
 async function loadXLSX() { if (!XLSX) XLSX = await import('https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs'); return XLSX; }
@@ -14,34 +14,6 @@ export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;',
 export const kindOf = name => /\.xlsx?$/i.test(name) ? 'xlsx' : /\.pdf$/i.test(name) ? 'pdf' : /\.docx$/i.test(name) ? 'docx' : /\.(jpe?g|png|webp|gif)$/i.test(name) ? 'image' : 'text';
 
 async function fetchBuf(src) { if (src instanceof Blob) return src.arrayBuffer(); const r = await fetch(src); if (!r.ok) throw new Error('Could not load ' + src); return r.arrayBuffer(); }
-function b64(buf) { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
-
-// Spreadsheet → text with cell addresses (so the model can cite F12) + hidden-sheet markers.
-async function xlsxText(buf) {
-  const X = await loadXLSX();
-  const wb = X.read(buf, { cellFormula: true, cellStyles: false });
-  const out = [];
-  wb.SheetNames.forEach((name, i) => {
-    const hidden = wb.Workbook?.Sheets?.[i]?.Hidden;
-    const ws = wb.Sheets[name];
-    out.push(`=== ${hidden ? '[HIDDEN SHEET] ' : ''}Sheet "${name}" ===`);
-    if (ws['!merges']?.length) out.push('Merged ranges: ' + ws['!merges'].map(m => X.utils.encode_range(m)).join(', '));
-    const rng = X.utils.decode_range(ws['!ref'] || 'A1:A1');
-    for (let r = rng.s.r; r <= rng.e.r; r++) {
-      const cells = [];
-      for (let c = rng.s.c; c <= rng.e.c; c++) {
-        const a = X.utils.encode_cell({ r, c }); const cell = ws[a];
-        if (!cell) continue;
-        let v = cell.v ?? '';
-        if (cell.f) v = (cell.v != null ? cell.v + ' ' : '') + `(formula =${cell.f})`;
-        if (cell.c?.length) v += ` [comment: ${cell.c.map(z => z.t).join(' ')}]`;
-        cells.push(`${a}=${v}`);
-      }
-      if (cells.length) out.push(cells.join(' | '));
-    }
-  });
-  return out.join('\n');
-}
 
 async function xlsxHTML(buf, highlight) {
   const X = await loadXLSX();
@@ -65,32 +37,6 @@ async function xlsxHTML(buf, highlight) {
     }
     return h + '</table></div>';
   }).join('');
-}
-
-// Build model content blocks for a set of files.
-export async function toBlocks(files) {
-  const blocks = [];
-  for (const f of files) {
-    const k = kindOf(f.name);
-    const buf = await fetchBuf(f.src);
-    if (k === 'pdf') {
-      blocks.push({ type: 'text', text: `<vendor_document name="${f.name}" kind="${f.kind || 'file'}">The next block is this PDF.</vendor_document>` });
-      blocks.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64(buf) }, title: f.name });
-    } else if (k === 'image') {
-      const mt = /png$/i.test(f.name) ? 'image/png' : /webp$/i.test(f.name) ? 'image/webp' : 'image/jpeg';
-      blocks.push({ type: 'text', text: `<vendor_document name="${f.name}" kind="photo">The next block is this image.</vendor_document>` });
-      blocks.push({ type: 'image', source: { type: 'base64', media_type: mt, data: b64(buf) } });
-    } else if (k === 'xlsx') {
-      blocks.push({ type: 'text', text: `<vendor_document name="${f.name}" kind="spreadsheet">\n${await xlsxText(buf)}\n</vendor_document>` });
-    } else if (k === 'docx') {
-      const m = await loadMammoth();
-      const r = await m.extractRawText({ arrayBuffer: buf });
-      blocks.push({ type: 'text', text: `<vendor_document name="${f.name}" kind="word">\n${r.value}\n</vendor_document>` });
-    } else {
-      blocks.push({ type: 'text', text: `<vendor_document name="${f.name}" kind="email">\n${new TextDecoder().decode(buf)}\n</vendor_document>` });
-    }
-  }
-  return blocks;
 }
 
 // HTML preview with the cited source highlighted where we can locate it.

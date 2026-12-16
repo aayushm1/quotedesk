@@ -1,6 +1,6 @@
 {
  "generated_by": "snapshot",
- "note": "Prepared extraction output in the extractor's schema. Run live extraction (needs an API key) to regenerate it with Claude.",
+ "note": "Prepared extraction output in the extractor's schema, replayed on the Processing page.",
  "vendors": {
   "A": {
    "vendor": {

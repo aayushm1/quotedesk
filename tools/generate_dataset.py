@@ -632,7 +632,7 @@ settings = dict(fx_usd_inr=FX_USD_INR, fx_date="2026-12-01", default_freight_pct
 json.dump(rfx, open(os.path.join(DATA, "rfx.json"), "w"), indent=1, ensure_ascii=False)
 json.dump(dict(history=history), open(os.path.join(DATA, "history.json"), "w"), indent=1)
 json.dump(dict(vendors=VENDORS, settings=settings), open(os.path.join(DATA, "vendors.json"), "w"), indent=1, ensure_ascii=False)
-json.dump(dict(generated_by="snapshot", note="Prepared extraction output in the extractor's schema. Run live extraction (needs an API key) to regenerate it with Claude.", vendors=snap),
+json.dump(dict(generated_by="snapshot", note="Prepared extraction output in the extractor's schema, replayed on the Processing page.", vendors=snap),
           open(os.path.join(DATA, "snapshot.json"), "w"), indent=1, ensure_ascii=False)
 json.dump(ground_truth, open(os.path.join(DATA, "ground_truth.json"), "w"), indent=1)
 tot = sum(l["qty"] * l["fair"] for l in lines)

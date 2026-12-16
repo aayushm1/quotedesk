@@ -1,4 +1,4 @@
-// All model prompts live here so the app and the design doc show the same text.
+// All model prompts live here; the solution document shows them in full.
 // Rule shared by every prompt: the model reads and interprets; deterministic code
 // does every unit conversion, total, ranking and optimisation.
 
