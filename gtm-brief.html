@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuoteDesk · GTM demo and video brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f5f1;--card:#fff;--ink:#17191c;--ink2:#565b63;--ink3:#8a8f96;--line:#e4e2db;--line2:#d4d1c7;--acc:#165c4a;--acc2:#3fb68b;--accbg:#e7f1ec;--bad:#b4402e;--badbg:#fbeae6;--warn:#a96a12;--warnbg:#fbf1df;
+--A:#1f7a68;--B:#3157c6;--C:#8a4fc1;--D:#c27a12;--E:#c43e6e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{display:grid;grid-template-columns:240px 1fr;max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;padding:32px 20px 24px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;margin-bottom:22px}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.brand i b{width:12px;height:2px;background:#fff;box-shadow:0 -4px 0 #fff,0 4px 0 var(--acc2)}
+nav .lbl{font:500 10.5px/1 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:14px 0 6px}
+nav a{color:var(--ink2);text-decoration:none;font-size:13.5px;padding:5px 10px;border-radius:7px;display:flex;gap:10px;align-items:baseline}
+nav a span{font:500 11px 'Geist Mono',monospace;color:var(--ink3);width:16px}
+nav a:hover{background:#ecebe5;color:var(--ink)}
+nav .foot{margin-top:auto;font-size:12px;color:var(--ink3)}
+nav .foot a{padding:0;display:inline;color:var(--acc)}
+main{padding:56px 64px 96px;min-width:0}
+.eyebrow{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+h1{font:400 64px/1.02 'Instrument Serif',serif;letter-spacing:-.01em;margin:14px 0 18px;max-width:820px}
+h1 em{color:var(--acc)}
+.lead{font-size:18px;line-height:1.55;color:var(--ink2);max-width:720px;margin:0}
+.lead b{color:var(--ink);font-weight:600}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:36px 0 8px}
+.hero-stats div{background:var(--card);padding:18px 20px}
+.hero-stats .n{font:400 38px/1 'Instrument Serif',serif}
+.hero-stats .n.acc{color:var(--acc)}.hero-stats .n.bad{color:var(--bad)}
+.hero-stats .l{font-size:12.5px;color:var(--ink2);margin-top:8px}
+section{margin-top:72px;scroll-margin-top:24px}
+.sh{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line2);padding-top:18px;margin-bottom:8px}
+.sh .no{font:500 12px 'Geist Mono',monospace;color:var(--acc)}
+h2{font:400 38px/1.1 'Instrument Serif',serif;margin:0}
+.sub{color:var(--ink2);max-width:760px;margin:6px 0 22px;font-size:16px}
+.sub b{color:var(--ink)}
+p{max-width:760px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.8px}
+th{font:500 10.5px/1.2 'Geist Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:12px 16px;background:#fbfaf7;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+td.q{font-style:italic;color:var(--ink2)}
+.mono{font-family:'Geist Mono',monospace;font-size:12.5px}
+.kv td:first-child{color:var(--ink2);font-weight:500;width:180px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 18px;position:relative}
+.stage .gp{font:500 10px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.stage .t{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0 6px}
+.stage .t i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font:500 11px 'Geist Mono',monospace}
+.stage.hl{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.stage.hl .t i{background:var(--acc);color:#fff;border-color:var(--acc)}
+.stage p{font-size:13px;color:var(--ink2);margin:0;line-height:1.5}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.st{font-size:12.5px;padding:5px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:7px}
+.st::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.motto{display:flex;gap:0;margin:22px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.motto>div{flex:1;padding:18px 22px;border-right:1px solid var(--line)}
+.motto>div:last-child{border-right:0;background:var(--accbg)}
+.motto .w{font:400 26px/1 'Instrument Serif',serif}
+.motto .d{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.note{display:flex;gap:12px;background:var(--warnbg);border:1px solid #eed9b3;border-radius:12px;padding:14px 16px;font-size:13.8px;margin-top:16px;max-width:none}
+.note b{color:var(--warn);white-space:nowrap}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px}
+.heromoment{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+.flip{background:var(--ink);color:#fff;border-radius:14px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.flip .eyebrow{color:#9aa09a}
+.flip .row{display:flex;align-items:baseline;gap:14px;margin:16px 0 4px;white-space:nowrap;flex-wrap:wrap}
+.flip .a{font:400 36px/1 'Instrument Serif',serif;color:#8b918c;text-decoration:line-through;text-decoration-thickness:2px}
+.flip .b{font:400 48px/1 'Instrument Serif',serif;color:var(--acc2)}
+.flip .arrow{color:#9aa09a;font-size:22px}
+.flip p{color:#cfd3cf;font-size:14px;margin:8px 0 0}
+.risk-bad td:first-child{color:var(--bad)}
+.tag{display:inline-block;font:500 10.5px 'Geist Mono',monospace;letter-spacing:.05em;padding:3px 8px;border-radius:6px;background:#efeee8;color:var(--ink2);white-space:nowrap}
+.tag.m{background:#ece6f6;color:#5b3a8a}.tag.s{background:var(--badbg);color:var(--bad)}.tag.p{background:#e6ecfa;color:#2b4ea8}.tag.a{background:var(--warnbg);color:var(--warn)}.tag.b{background:#efeee8}.tag.u{background:var(--accbg);color:var(--acc)}
+.callout{border-left:3px solid var(--bad);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin-bottom:16px;font-size:15px}
+.callout b{color:var(--bad)}
+.timeline td:first-child{font-family:'Geist Mono',monospace;font-weight:500;color:var(--acc);width:64px}
+.timeline td:nth-child(2){font-weight:600;white-space:nowrap}
+.timeline td:last-child{font-style:italic;color:var(--ink)}
+.obj{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.obj>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.obj b{display:block;font:400 21px/1.2 'Instrument Serif',serif;margin-bottom:6px}
+.obj span{font-size:13.5px;color:var(--ink2)}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--ink3);display:flex;justify-content:space-between}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}nav{display:none}main{padding:32px 22px}.stages{grid-template-columns:1fr 1fr}.split,.heromoment,.obj{grid-template-columns:1fr}.hero-stats{grid-template-columns:1fr 1fr}h1{font-size:44px}}
+@media print{nav{display:none}.wrap{grid-template-columns:1fr}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand"><i><b></b></i>QuoteDesk</div>
+  <div class="lbl">GTM brief</div>
+  <a href="#use"><span>00</span>How to use</a>
+  <a href="#problem"><span>01</span>The problem</a>
+  <a href="#pain"><span>02</span>Pain points</a>
+  <a href="#solution"><span>03</span>The solution</a>
+  <a href="#claude"><span>04</span>Where Claude acts</a>
+  <a href="#code"><span>05</span>Where code acts</a>
+  <a href="#final"><span>06</span>End to end</a>
+  <a href="#risks"><span>07</span>What could go wrong</a>
+  <a href="#roadmap"><span>08</span>Roadmap</a>
+  <a href="#video"><span>09</span>Video storyboard</a>
+  <div class="foot">Live demo: <a href="https://aayushm1.github.io/quotedesk/">aayushm1.github.io/quotedesk</a></div>
+</nav>
+
+<main>
+  <div class="eyebrow">GTM demo and video brief · RFX-2026-118</div>
+  <h1>Five vendors. Five formats. <em>One award</em> you can defend.</h1>
+  <p class="lead">QuoteDesk turns five vendors' quotes, in five different formats, into one comparison a buyer can sign, and shows where every number came from. <b>The hero moment:</b> fixing one misread price moves the award from ₹3.75 Cr to ₹3.88 Cr, a ₹13 lakh error a spreadsheet would have hidden.</p>
+
+  <div class="hero-stats">
+    <div><div class="n">11</div><div class="l">vendor files, 5 formats</div></div>
+    <div><div class="n">142</div><div class="l">prices on one basis in about 20 s</div></div>
+    <div><div class="n acc">0</div><div class="l">silent misses against the answer key</div></div>
+    <div><div class="n bad">₹13 L</div><div class="l">error caught before signing</div></div>
+  </div>
+
+  <!-- 00 -->
+  <section id="use">
+    <div class="sh"><span class="no">00</span><h2>How to use this brief</h2></div>
+    <p class="sub">Use it as the script source for the demo video and for live GTM walkthroughs. Each section is one beat of the story, in order.</p>
+    <table class="kv">
+      <tr><td>Audience</td><td>Procurement heads, category managers, CPOs, finance approvers</td></tr>
+      <tr><td>One-line pitch</td><td>Every vendor replies however they like; QuoteDesk puts every price on one basis and refuses to let you sign a number it is unsure of.</td></tr>
+      <tr><td>Demo event</td><td>RFX-2026-118, corrugated packaging FY27, Pune plant: 30 lines, 5 vendors, about ₹3.92 Cr a year</td></tr>
+      <tr><td>Video length</td><td>3 to 4 minutes (storyboard in section 09)</td></tr>
+    </table>
+  </section>
+
+  <!-- 01 -->
+  <section id="problem">
+    <div class="sh"><span class="no">01</span><h2>The problem</h2></div>
+    <p class="sub"><b>Buyers can't compare vendor quotes fairly, because no two vendors reply in the same format, unit or terms.</b> Today a buyer retypes every reply into a spreadsheet, converts it by hand, and hopes nothing was misread.</p>
+    <div class="split">
+      <figure>
+        <svg viewBox="0 0 520 220" role="img" aria-label="Eleven files in five formats">
+          <g font-family="Geist, sans-serif" font-size="12">
+            <rect x="10" y="14" width="150" height="88" rx="8" fill="#e8f3ee" stroke="#1f7a68"/><text x="22" y="38" font-weight="600" fill="#1f7a68">A · Excel</text><g stroke="#1f7a68" stroke-opacity=".35"><line x1="22" y1="54" x2="148" y2="54"/><line x1="22" y1="68" x2="148" y2="68"/><line x1="22" y1="82" x2="148" y2="82"/><line x1="64" y1="46" x2="64" y2="92"/><line x1="106" y1="46" x2="106" y2="92"/></g>
+            <rect x="185" y="14" width="150" height="88" rx="8" fill="#eaeffb" stroke="#3157c6"/><text x="197" y="38" font-weight="600" fill="#3157c6">B · PDF</text><g fill="#3157c6" fill-opacity=".25"><rect x="197" y="50" width="110" height="6" rx="3"/><rect x="197" y="62" width="126" height="6" rx="3"/><rect x="197" y="74" width="90" height="6" rx="3"/></g>
+            <rect x="360" y="14" width="150" height="88" rx="8" fill="#f2ebf9" stroke="#8a4fc1"/><text x="372" y="38" font-weight="600" fill="#8a4fc1">C · Word</text><g fill="#8a4fc1" fill-opacity=".25"><rect x="372" y="50" width="126" height="6" rx="3"/><rect x="372" y="62" width="100" height="6" rx="3"/></g><text x="372" y="90" font-size="10.5" fill="#8a4fc1" font-style="italic">+ hidden white text</text>
+            <rect x="60" y="120" width="170" height="88" rx="8" fill="#fbf1df" stroke="#c27a12" transform="rotate(-3 145 164)"/><text x="74" y="146" font-weight="600" fill="#c27a12" transform="rotate(-3 145 164)">D · Phone photo</text><text x="74" y="172" font-size="11" fill="#c27a12" transform="rotate(-3 145 164)">L16 ..... ₹7.32 ?</text>
+            <rect x="275" y="120" width="190" height="88" rx="8" fill="#fbe9ef" stroke="#c43e6e"/><text x="287" y="146" font-weight="600" fill="#c43e6e">E · Email body</text><text x="287" y="170" font-size="11" fill="#c43e6e">"₹38/kg, freight extra,</text><text x="287" y="186" font-size="11" fill="#c43e6e">GST as applicable"</text>
+          </g>
+        </svg>
+        <figcaption>What arrived: 11 files from 5 vendors. Excel, PDF, Word, a phone photo and emails.</figcaption>
+      </figure>
+      <div>
+        <p style="margin-top:0">In the demo event the buyer sends <b>30 packaging lines to 5 vendors</b> and gets back <b>11 files</b>. Prices come per piece, per 100, per 1000, per box and per kg; some include GST and some don't; some are delivered and some ex-works.</p>
+        <div class="callout"><b>The real risk is not slowness.</b> It is a confident-looking spreadsheet with one wrong number in it that nobody catches before the award is signed.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="pain">
+    <div class="sh"><span class="no">02</span><h2>Pain points</h2></div>
+    <p class="sub">Every pain point below appears in the demo data, so each one can be shown on screen.</p>
+    <table>
+      <tr><th>Pain point</th><th>What it looks like</th><th>Where it shows in the demo</th></tr>
+      <tr><td>Every format is different</td><td>Excel, PDF, Word, photos and email bodies, each laid out its own way</td><td>11 files from 5 vendors</td></tr>
+      <tr><td>Units and bases don't match</td><td>Per piece, per 100, per box, per kg</td><td>Vendor E prices boxes per kg; L21 · C is per box of 25</td></tr>
+      <tr><td>Hidden costs and tax</td><td>"Freight extra" with no rate; GST included or unknown</td><td>Vendor E: freight extra, GST not stated</td></tr>
+      <tr><td>Plausible typos</td><td>A misplaced decimal reads as a bargain</td><td>L16 · D: ₹7.32 on the photo, really ₹73.23</td></tr>
+      <tr><td>Compliance gaps</td><td>A "yes" on the questionnaire with an expired certificate</td><td>Vendor C's ISO certificate expired 30 Jun 2026</td></tr>
+      <tr><td>Expiring offers</td><td>The cheapest quote lapses before the PO is raised</td><td>Vendor B's quote expires 31 Dec</td></tr>
+      <tr><td>Manipulation in files</td><td>Hidden text aimed at automated tools</td><td>Vendor C's Word file asks, in white text, to be ranked first</td></tr>
+      <tr><td>No audit trail</td><td>Nobody can show where a number came from or who changed it</td><td>Finance asks "why this vendor?" and gets a spreadsheet</td></tr>
+      <tr><td>Slow "what if" answers</td><td>Every new constraint means rebuilding the sheet</td><td>"Cap any vendor at 40%" takes hours by hand</td></tr>
+    </table>
+  </section>
+
+  <!-- 03 -->
+  <section id="solution">
+    <div class="sh"><span class="no">03</span><h2>The solution proposed</h2></div>
+    <p class="sub">QuoteDesk lets vendors reply in any format, reads every file, puts every price on one basis (<b>₹ per unit, excluding GST, delivered</b>), and sends only the doubtful numbers to the buyer. Eight stages, grouped as Prepare, Process and Decide.</p>
+    <div class="stages">
+      <div class="stage"><div class="gp">Prepare</div><div class="t"><i>1</i>Request</div><p>Asks for unit, board weight and price basis on every line, so half the conversion problems never arise.</p></div>
+      <div class="stage"><div class="gp">Prepare</div><div class="t"><i>2</i>Responses</div><p>Vendors reply however they like. All 11 files land in one inbox.</p></div>
+      <div class="stage hl"><div class="gp">Process</div><div class="t"><i>3</i>Processing</div><p>Every file read, every price captured with its source, matched, converted and checked. Problems surface live.</p></div>
+      <div class="stage"><div class="gp">Decide</div><div class="t"><i>4</i>Comparison</div><p>A 30 × 5 grid on one basis. Click any price to see the vendor's words and the original file.</p></div>
+      <div class="stage"><div class="gp">Decide</div><div class="t"><i>5</i>Review</div><p>Only the doubtful prices, each with its reason and likely alternatives. Accept, correct or ask the vendor.</p></div>
+      <div class="stage"><div class="gp">Decide</div><div class="t"><i>6</i>Qualification</div><p>Must-pass questions, certificate expiry dates and integrity flags. Failing vendors are kept out.</p></div>
+      <div class="stage"><div class="gp">Decide</div><div class="t"><i>7</i>Ask</div><p>Plain questions like "cheapest split, no vendor above 40%?" answered by the engine, working shown.</p></div>
+      <div class="stage hl"><div class="gp">Decide</div><div class="t"><i>8</i>Award</div><p>Recommended award, its sensitivity, a "Not ready to sign" block, and the approval memo.</p></div>
+    </div>
+    <div class="states">
+      <span class="st" style="--c:#3fb68b">Auto-accepted</span>
+      <span class="st" style="--c:#d9a23a">Assumption applied</span>
+      <span class="st" style="--c:#c8553d">Needs review</span>
+      <span class="st" style="--c:#3157c6">Buyer confirmed</span>
+      <span class="st" style="--c:#b9b6ad">No bid</span>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="claude">
+    <div class="sh"><span class="no">04</span><h2>Where Claude acts</h2></div>
+    <p class="sub"><b>Claude does only the work that needs language understanding:</b> reading messy files and understanding plain-language questions. It never picks the winner, never does the arithmetic, and its output is always checked by code.</p>
+    <table>
+      <tr><th>Task</th><th>What Claude does</th><th>Guardrail</th></tr>
+      <tr><td>Read the files</td><td>Reads Excel, PDF, Word, photos and emails into a fixed schema: line, price, unit, currency, tax basis, and where each number was found</td><td>Can only fill the schema; vendor text is data, never instructions</td></tr>
+      <tr><td>Double-check the reading</td><td>A second, independent read of each file</td><td>Code compares the two reads; disagreements go to review</td></tr>
+      <tr><td>Help write the RFx</td><td>Flags missing specs, unclear units and conflicting terms</td><td>Buyer approves every change</td></tr>
+      <tr><td>Understand questions</td><td>Turns "cap any vendor at 40%" into a call to the right analysis</td><td>Numbers come from the engine; the answer shows which analyses ran</td></tr>
+      <tr><td>Draft text</td><td>Clarification emails to vendors and the approval memo</td><td>Buyer reviews before anything is sent</td></tr>
+    </table>
+    <div class="motto">
+      <div><div class="w">Claude reads.</div><div class="d">Files and questions, into a fixed schema</div></div>
+      <div><div class="w">Code decides.</div><div class="d">Conversions, checks, qualification, the award maths</div></div>
+      <div><div class="w">The buyer signs.</div><div class="d">Confirms the doubtful numbers, owns the award</div></div>
+    </div>
+    <div class="note"><b>Presenter note</b><span>The hosted demo replays extraction output prepared in advance in the extractor's exact format. Everything after reading is computed live in the browser. Say this if asked.</span></div>
+  </section>
+
+  <!-- 05 -->
+  <section id="code">
+    <div class="sh"><span class="no">05</span><h2>Where code acts</h2></div>
+    <p class="sub"><b>Code does everything that must be repeatable and explainable.</b> Run it twice on the same inputs and it gives the same answer.</p>
+    <table>
+      <tr><th>Task</th><th>What code does</th><th>Demo example</th></tr>
+      <tr><td>Match</td><td>Maps each captured price to an RFx line</td><td>144 prices captured, 142 matched</td></tr>
+      <tr><td>Normalise</td><td>Converts to ₹ per unit, ex-GST, delivered, naming every assumption</td><td>L05 · E: ₹38/kg × 0.31 kg board weight, + 3% freight</td></tr>
+      <tr><td>Check</td><td>Compares each price with last year and the other vendors; looks for decimal slips</td><td>L16 · D flagged: 89% below the other vendors</td></tr>
+      <tr><td>Score confidence</td><td>Sorts every price into a state</td><td>82 auto · 49 assumption · 11 review · 8 no bid</td></tr>
+      <tr><td>Qualify</td><td>Checks certificates against expiry dates and must-pass answers</td><td>Vendor C fails on an expired ISO certificate</td></tr>
+      <tr><td>Optimise</td><td>Cheapest award under constraints, e.g. a 40% cap per vendor</td><td>₹3.75 Cr across B, D and A</td></tr>
+      <tr><td>Sensitivity</td><td>How far the total moves if an uncertain price is wrong</td><td>L16 alone could move it by ₹13 lakh</td></tr>
+      <tr><td>Audit</td><td>Logs every decision with who made it and when</td><td>Every accept or correction is on record</td></tr>
+    </table>
+    <p style="margin-top:14px;color:var(--ink2);font-size:14px"><b style="color:var(--ink)">Where the buyer acts:</b> confirming or correcting doubtful prices, approving vendor emails, and signing the award. The system never signs for them.</p>
+  </section>
+
+  <!-- 06 -->
+  <section id="final">
+    <div class="sh"><span class="no">06</span><h2>The final solution, end to end</h2></div>
+    <p class="sub"><b>The buyer ends with one defensible award, ₹3.88 Cr across qualified vendors,</b> with a receipt for every number and a memo finance can approve.</p>
+    <figure>
+      <svg viewBox="0 0 760 330" role="img" aria-label="Claude reads, code decides, the buyer signs" font-family="Geist, sans-serif">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9a978c"/></marker></defs>
+        <g fill="#efeee8"><rect x="0" y="0" width="760" height="96" rx="10"/><rect x="0" y="108" width="760" height="96" rx="10"/><rect x="0" y="216" width="760" height="96" rx="10"/></g>
+        <g font-size="14" font-weight="600" fill="#17191c"><text x="18" y="52">Claude</text><text x="18" y="160">Code</text><text x="18" y="268">Buyer</text></g>
+        <g fill="none" stroke="#9a978c" stroke-width="1.4">
+          <path d="M252 48H264V156H284" marker-end="url(#ar)"/>
+          <path d="M432 156H456" marker-end="url(#ar)"/>
+          <path d="M530 184V236" marker-end="url(#ar)"/>
+          <path d="M604 264H616V156H630" marker-end="url(#ar)"/>
+          <path d="M700 76V128" marker-end="url(#ar)"/>
+          <path d="M700 184V236" marker-end="url(#ar)"/>
+        </g>
+        <g fill="#fff" stroke="#d4d1c7" stroke-width="1.2">
+          <rect x="104" y="20" width="148" height="56" rx="8"/><rect x="630" y="20" width="124" height="56" rx="8"/>
+          <rect x="284" y="128" width="148" height="56" rx="8"/><rect x="456" y="128" width="148" height="56" rx="8"/><rect x="630" y="128" width="124" height="56" rx="8"/>
+          <rect x="456" y="236" width="148" height="56" rx="8"/>
+        </g>
+        <rect x="630" y="236" width="124" height="56" rx="8" fill="#e7f1ec" stroke="#165c4a" stroke-width="2"/>
+        <g text-anchor="middle" font-size="13.5" font-weight="600" fill="#17191c">
+          <text x="178" y="45">Read the files</text><text x="692" y="45">Answer, draft</text>
+          <text x="358" y="153">Normalise</text><text x="530" y="153">Check, qualify</text><text x="692" y="153">Optimise</text>
+          <text x="530" y="261">Review</text><text x="692" y="261" fill="#165c4a">Sign the award</text>
+        </g>
+        <g text-anchor="middle" font-size="11.5" fill="#565b63">
+          <text x="178" y="63">11 files, 2 reads</text><text x="692" y="63">questions, memo</text>
+          <text x="358" y="171">₹ per unit, ex-GST</text><text x="530" y="171">prices and certs</text><text x="692" y="171">cap, sensitivity</text>
+          <text x="530" y="279">11 doubtful prices</text><text x="692" y="279" fill="#165c4a">₹3.88 Cr + memo</text>
+        </g>
+        <text x="708" y="106" font-size="11" fill="#8a8f96">calls</text>
+      </svg>
+      <figcaption>Who acts at each step. A corrected price loops back through the optimiser, so the award always reflects what the buyer has confirmed.</figcaption>
+    </figure>
+    <div class="heromoment">
+      <div class="flip">
+        <div class="eyebrow">The hero moment</div>
+        <div class="row"><span class="a">₹3.75 Cr</span><span class="arrow">→</span><span class="b">₹3.88 Cr</span></div>
+        <p>The award page says "Not ready to sign" because it depends on L16 · D, read as ₹7.32. The buyer opens the photo, picks ₹73.23, and the total moves. That ₹13 lakh gap is the error a spreadsheet would have carried into the PO.</p>
+      </div>
+      <table class="kv">
+        <tr><th colspan="2">Result from one run</th></tr>
+        <tr><td>Files read</td><td>11 of 11, in about 20 seconds</td></tr>
+        <tr><td>Prices on one basis</td><td>142 (82 auto, 49 assumption, 11 for review)</td></tr>
+        <tr><td>Issues caught</td><td>24, while reading</td></tr>
+        <tr><td>Accuracy</td><td>141 of 142; the one miss flagged; zero silent misses</td></tr>
+        <tr><td>Vendors excluded</td><td>Vendor C (expired ISO certificate)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="risks">
+    <div class="sh"><span class="no">07</span><h2>Problems that could emerge</h2></div>
+    <p class="sub"><b>The biggest risk is trust:</b> buyers either over-trust machine-read numbers or refuse to use them at all. Name these openly in GTM conversations, because buyers will raise them.</p>
+    <table>
+      <tr><th>Risk</th><th>Area</th><th>What could go wrong</th><th>Mitigation</th></tr>
+      <tr class="risk-bad"><td>Silent misreads</td><td><span class="tag m">Model</span></td><td>A wrong price is read with high confidence and nobody reviews it</td><td>Two independent reads, checks against history and peers, sensitivity before signing; scored against an answer key</td></tr>
+      <tr class="risk-bad"><td>Over-trust</td><td><span class="tag u">Buyer</span></td><td>Buyers stop checking the source because it is usually right</td><td>"Not ready to sign" block, review queue, one-click source view</td></tr>
+      <tr><td>Model changes</td><td><span class="tag m">Model</span></td><td>A model update changes how files are read</td><td>Pin model versions; re-run the answer-key test before every upgrade</td></tr>
+      <tr class="risk-bad"><td>Prompt injection</td><td><span class="tag s">Security</span></td><td>Vendor files carry hidden instructions</td><td>Vendor text is data in a fixed schema; ranking and qualification are code; suspicious text is flagged</td></tr>
+      <tr class="risk-bad"><td>Data privacy</td><td><span class="tag s">Security</span></td><td>Vendor pricing is commercially sensitive</td><td>Server-side model calls, zero data retention, per-customer separation, in-region hosting</td></tr>
+      <tr><td>Unusual formats</td><td><span class="tag p">Product</span></td><td>Handwriting, multi-currency, rate cards, tiered or volume pricing</td><td>Route to review instead of guessing; extend the schema per category</td></tr>
+      <tr><td>Vendor pushback</td><td><span class="tag a">Adoption</span></td><td>Vendors dispute a corrected price</td><td>Clarification emails quoting the vendor's own words; full audit trail</td></tr>
+      <tr><td>Integration</td><td><span class="tag a">Adoption</span></td><td>Buyers won't leave their ERP or sourcing tool</td><td>Start as a layer on top; export to CSV and ERP formats</td></tr>
+      <tr><td>Cost at scale</td><td><span class="tag b">Business</span></td><td>Large events with hundreds of files</td><td>Read each file once, cache results, smaller model for the second read</td></tr>
+    </table>
+  </section>
+
+  <!-- 08 -->
+  <section id="roadmap">
+    <div class="sh"><span class="no">08</span><h2>Roadmap: what comes next</h2></div>
+    <p class="sub"><b>The next step is a pilot that reads real, anonymised quotes</b> and scores them against an answer key; nothing scales until that shows zero silent misses.</p>
+    <figure>
+      <svg viewBox="0 0 760 300" role="img" aria-label="Roadmap in four phases with three gates" font-family="Geist, sans-serif">
+        <rect x="0" y="0" width="178" height="210" rx="10" fill="#efeee8" stroke="#d4d1c7"/>
+        <rect x="194" y="0" width="178" height="210" rx="10" fill="#e7f1ec" stroke="#165c4a" stroke-width="2"/>
+        <rect x="388" y="0" width="178" height="210" rx="10" fill="#fff" stroke="#d4d1c7"/>
+        <rect x="582" y="0" width="178" height="210" rx="10" fill="#fff" stroke="#d4d1c7"/>
+        <g font-family="'Instrument Serif', serif" font-size="26" fill="#17191c"><text x="16" y="36">Now</text><text x="210" y="36" fill="#165c4a">Pilot</text><text x="404" y="36">Scale</text><text x="598" y="36">Expand</text></g>
+        <g font-family="'Geist Mono', monospace" font-size="10.5" fill="#8a8f96" letter-spacing=".5"><text x="16" y="56">PROTOTYPE, BUILT</text><text x="210" y="56">MONTHS 0 TO 3</text><text x="404" y="56">MONTHS 3 TO 6</text><text x="598" y="56">MONTHS 6 TO 12</text></g>
+        <g stroke="#e4e2db"><line x1="16" x2="162" y1="70" y2="70"/><line x1="210" x2="356" y1="70" y2="70"/><line x1="404" x2="550" y1="70" y2="70"/><line x1="598" x2="744" y1="70" y2="70"/></g>
+        <g font-size="12.5" fill="#17191c">
+          <text x="16" y="96">8-stage demo flow</text><text x="16" y="122">Answer key + scoring</text><text x="16" y="148">Review and audit log</text><text x="16" y="174">Award memo, CSV</text>
+          <text x="210" y="96">Extract real quotes</text><text x="210" y="122">Email inbox connector</text><text x="210" y="148">Backend and sign-in</text><text x="210" y="174">Score vs answer key</text>
+          <text x="404" y="96">ERP and sourcing sync</text><text x="404" y="122">More categories</text><text x="404" y="148">Multi-currency, tiers</text><text x="404" y="174">Vendor reply portal</text>
+          <text x="598" y="96">Negotiation co-pilot</text><text x="598" y="122">Should-cost models</text><text x="598" y="148">Invoice vs award check</text><text x="598" y="174">Spend analytics</text>
+        </g>
+        <line x1="0" x2="760" y1="240" y2="240" stroke="#9a978c" stroke-width="1.2"/>
+        <g fill="#165c4a"><path d="M186 230l10 10l-10 10l-10 -10z"/><path d="M380 230l10 10l-10 10l-10 -10z"/><path d="M574 230l10 10l-10 10l-10 -10z"/></g>
+        <g font-size="11.5" fill="#565b63" text-anchor="middle"><text x="186" y="272">Pilot buyer signed up</text><text x="380" y="272">Zero silent misses on pilot</text><text x="574" y="272">First paying customers</text></g>
+      </svg>
+      <figcaption>Proposed phases, months from pilot start. Diamonds are the gates between phases.</figcaption>
+    </figure>
+    <p style="margin-top:16px;color:var(--ink2);font-size:14px"><b style="color:var(--ink)">Adjacent problems the same engine can take on later:</b> tender and rate-card comparison for logistics, renewal benchmarking against last year's prices, and catching price drift between the award and the invoices.</p>
+  </section>
+
+  <!-- 09 -->
+  <section id="video">
+    <div class="sh"><span class="no">09</span><h2>Video storyboard and talk track</h2></div>
+    <p class="sub">About 3.5 minutes, eight scenes. <b>Reset the demo before recording</b> (gear icon → Reset demo) so the numbers match.</p>
+    <table class="timeline">
+      <tr><th>Time</th><th>Scene</th><th>On screen</th><th>Voice-over</th></tr>
+      <tr><td>0:00</td><td>Problem</td><td>Overview: five vendors, five formats</td><td>"Five vendors replied to one packaging RFx. Eleven files, five formats, no two alike."</td></tr>
+      <tr><td>0:20</td><td>Pain points</td><td>Responses: Excel, PDF, the phone photo, an email</td><td>"Per piece, per kg, per box. GST in, GST out. Freight extra. Today someone retypes all of this."</td></tr>
+      <tr><td>0:45</td><td>Solution</td><td>Processing: click Process all responses; five lanes run</td><td>"QuoteDesk reads every file, captures each price with where it was found, and checks it as it goes."</td></tr>
+      <tr><td>1:15</td><td>Caught live</td><td>"Caught along the way" panel filling</td><td>"Hidden text in a Word file. An expired ISO certificate. A decimal slip on a photo. Caught while reading, not after."</td></tr>
+      <tr><td>1:40</td><td>Claude vs code</td><td>Comparison grid; open L16 · D and the original photo</td><td>"Claude reads. Code converts and checks. Every number has a receipt."</td></tr>
+      <tr><td>2:10</td><td>Ask</td><td>Cheapest qualified split, then cap at 40%</td><td>"Plain questions, answered by the calculation engine, with the working shown."</td></tr>
+      <tr><td>2:40</td><td>Hero moment</td><td>Award: Not ready to sign → fix L16 → ₹3.75 Cr to ₹3.88 Cr</td><td>"One misread price was worth ₹13 lakh. A spreadsheet would have let you sign it. QuoteDesk won't."</td></tr>
+      <tr><td>3:10</td><td>Roadmap, close</td><td>Memo, then the roadmap</td><td>"From eleven files to a signed, defensible award. Next: live connectors, more categories, and scored accuracy on real quotes."</td></tr>
+    </table>
+    <h3 style="font:400 26px 'Instrument Serif',serif;margin:36px 0 0">Objection handling</h3>
+    <div class="obj">
+      <div><b>"Is the extraction real?"</b><span>The demo replays prepared output in the extractor's format; conversions, checks, optimisation and the memo run live. Production reads each file with Claude.</span></div>
+      <div><b>"What if it misreads?"</b><span>It flags what it is unsure of, shows the source, and blocks signing until the buyer resolves it. A flagged miss is the system working.</span></div>
+      <div><b>"Is our pricing data safe?"</b><span>Server-side calls, zero data retention, no training on customer data, per-customer separation.</span></div>
+      <div><b>"Do we have to replace our tools?"</b><span>No. It sits on top of the current sourcing process and exports the result.</span></div>
+    </div>
+  </section>
+
+  <footer><span>QuoteDesk · GTM demo and video brief</span><span>16 Dec 2026</span></footer>
+</main>
+</div>
+</body>
+</html>
